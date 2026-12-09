@@ -173,12 +173,21 @@
       max-width: 760px;
     }
 
+    .w-artifact .w-zoom {
+      display: block;
+      width: 100%;
+    }
+
     .w-artifact img {
       display: block;
       width: 100%;
       height: auto;
       border: 1px solid var(--line-strong);
-      background: #0d1117;
+      background: #f6f8fa;
+    }
+
+    .w-artifact .w-zoom:hover img {
+      border-color: var(--accent);
     }
 
     .w-artifact figcaption {
@@ -535,9 +544,9 @@
           <section class="w-lead" aria-labelledby="lead-h">
             <h2 id="lead-h"><a href="#lead-h" data-project="copperline">Copperline</a></h2>
             <figure class="w-artifact">
-              <img src="/assets/images/workbench/copperline-workflow.svg" alt="The Copperline workflow: a Specctra DSN board is routed with seed 42 into a routed.ses file and a JSON report, then verify checks that route file independently and prints JSON tagged copperline/route-report/1." width="1000" height="520" />
-              <figcaption><b>Fig. 1</b> A command-line circuit-board router: board in, routed file out, checked by a separate verify step. Drawn from the command lines in the project's public README.
-                <span class="source">Source: copperline README. This is a diagram of the documented workflow, not a screenshot of a run.</span>
+              <a class="w-zoom" href="/assets/images/workbench/copperline-corpus-table.png"><img src="/assets/images/workbench/copperline-corpus-table.png" alt="Copperline corpus outcome table: synthetic 12 of 15 boards complete and legal, curated real boards in a 180 s run 11 of 21, wide sweep 1 of 118; no illegal copper on any curated board" width="1504" height="300" loading="lazy" /></a>
+              <figcaption><b>Fig. 1</b> 11 of 21 curated boards routed completely within the 180 s per-board cap. None had illegal copper.
+                <span class="source">Source: <a href="https://github.com/iamdarshg/copperline/blob/2b854a3d7e8e8f1a2f11771da6d59333610bd8e0/README.md#corpus-results">Copperline README, corpus results, commit 2b854a3</a></span>
               </figcaption>
             </figure>
             <p><b>My part:</b> the router, its JSON interface, and the verification and reporting around it.</p>
