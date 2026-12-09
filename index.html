@@ -49,23 +49,7 @@
       padding-bottom: 32px;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--accent);
-      font: 600 11px var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
 
-    .hero-eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: var(--accent);
-    }
 
     .hero h1 {
       max-width: 780px;
@@ -135,83 +119,15 @@
       gap: 14px;
     }
 
-    .hero-shot {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
 
-    .hero-shot img {
-      width: 100%;
-      aspect-ratio: 16 / 10.5;
-      object-fit: cover;
-      filter: saturate(1.02) contrast(1.04);
-    }
 
-    .hero-shot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 46%, rgba(5, 8, 15, 0.82));
-      pointer-events: none;
-    }
 
-    .hero-shot figcaption {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 15px;
-      z-index: 1;
-      display: grid;
-      gap: 3px;
-    }
 
-    .hero-shot figcaption strong {
-      font: 600 15px var(--font-display);
-    }
 
-    .hero-shot figcaption span {
-      color: var(--muted);
-      font: 500 11px/1.5 var(--font-mono);
-    }
 
     /* status board */
-    .status-board {
-      position: relative;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(180deg, rgba(13, 20, 34, 0.92), rgba(8, 13, 24, 0.96));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
 
-    .status-board::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(42, 212, 255, 0.14), transparent 36%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 30px;
-      pointer-events: none;
-    }
 
-    .status-top {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font: 500 10.5px var(--font-mono);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
 
     .status-top .live {
       display: inline-flex;
@@ -227,47 +143,16 @@
       padding: 14px 16px 16px;
     }
 
-    .build-row {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr) auto;
-      gap: 14px;
-      align-items: center;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.03);
-      transition: border-color 200ms ease, transform 200ms ease;
-    }
 
-    .build-row:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
 
     .build-row .code {
       color: var(--accent);
       font: 600 10.5px var(--font-mono);
     }
 
-    .build-row h3 {
-      font: 600 14px var(--font-display);
-      letter-spacing: 0;
-      margin-bottom: 2px;
-    }
 
-    .build-row p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
 
-    .build-row a {
-      color: var(--text);
-    }
 
-    .build-row a:hover {
-      color: var(--accent);
-    }
 
     /* ---------- pipeline ---------- */
     .pipeline {
@@ -276,52 +161,11 @@
       gap: 14px;
     }
 
-    .pipeline-card {
-      min-height: 200px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
-    }
 
-    .pipeline-card:hover {
-      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-glow);
-    }
 
-    .pipeline-card .step {
-      color: var(--accent);
-      font: 600 10.5px var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 26px;
-    }
 
-    .pipeline-card h3 {
-      font: 600 20px var(--font-display);
-      letter-spacing: -0.01em;
-      margin-bottom: 10px;
-    }
 
-    .pipeline-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
 
-    .pipeline-card .pipe-stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      color: var(--faint);
-      font: 500 10.5px var(--font-mono);
-    }
 
     /* ---------- about ---------- */
     .about-panel {
@@ -350,59 +194,12 @@
       gap: 14px;
     }
 
-    .research-item {
-      display: grid;
-      grid-template-columns: 120px minmax(0, 200px) minmax(0, 1fr);
-      gap: 20px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 220ms ease, transform 220ms ease;
-    }
 
-    .research-item:hover {
-      border-color: var(--line-strong);
-      transform: translateX(3px);
-    }
 
-    .research-item .date {
-      align-self: start;
-      color: var(--amber);
-      font: 600 10.5px var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding-top: 5px;
-    }
 
-    .research-item figure {
-      position: relative;
-      overflow: hidden;
-      min-height: 120px;
-      aspect-ratio: 16 / 10.5;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
-    }
 
-    .research-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
 
-    .research-item h3 {
-      font: 600 21px var(--font-display);
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
-    }
 
-    .research-item p {
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
 
     .safe-note {
       padding: 16px;
@@ -450,7 +247,6 @@
          hues cannot leak through the tint, then a contrast lift so the metal
          still reads as metal. */
       filter: grayscale(1) contrast(1.10) brightness(0.96) sepia(0.55) hue-rotate(158deg) saturate(1.75); }
-    .object-ring { position:absolute; left:50%;top:50%; border:1px solid rgba(42,212,255,.22);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none; }.object-ring--one{width:62%;aspect-ratio:1;}.object-ring--two{width:91%;aspect-ratio:1;border-color:rgba(42,212,255,.13);}
     .launch-scene + .notes { margin-top:0; }
     .work-index { display:grid; grid-template-columns:.8fr 1.2fr; gap:8vw; align-items:start; padding-top:100px; padding-bottom:110px; }
     .work-index__intro h2,.notes-head h2 { margin-top:16px; max-width:420px; font:600 clamp(34px,4.2vw,54px)/1 var(--font-display); letter-spacing:-.04em; }
@@ -488,7 +284,7 @@
     .stack .card { padding:20px 0 0; border:0; border-top:1px solid var(--line-strong); border-radius:0; background:none; box-shadow:none; }
     .stack .card h3 { color:var(--accent); font:600 10px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
     .chips { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; }
-    .chip { padding:0; border:0; border-radius:0; background:none; color:var(--text); font:500 13px var(--font-sans); }
+    .chip { padding:0; border:0; border-radius:0; background:none; color:var(--text); font:500 13px var(--font-sans); letter-spacing:0; }
     .chips { column-gap:22px; }
     
 
@@ -544,14 +340,7 @@
         grid-template-columns: 1fr;
       }
 
-      .pipeline-card {
-        min-height: auto;
-      }
 
-      .research-item {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
 
       .work-index { grid-template-columns:1fr; gap:30px; padding-top:70px; padding-bottom:70px; }
       .work-row { grid-template-columns:75px 1fr 20px; gap:10px; padding:16px 0; }
@@ -767,7 +556,7 @@
           <div class="note__copy">
             <h3>I don’t have one CL number yet. That’s the point.</h3>
             <p>My TSD solver doesn’t land on the OpenFOAM RANS points, and the mesh behind those points is still coarse. Until that gap closes, Wing3d reports a lift band across its hyperparameters instead of a single flattering value. This is the plot I’d show first.</p>
-            <div class="note__meta"><span>Wing3d</span><span>NACA0012 AR6</span><span>CL ± band</span></div>
+            <div class="note__meta"><span>Wing3d</span><span>Naca0012 AR6</span><span>CL ± band</span></div>
           </div>
         </article>
       </section>
