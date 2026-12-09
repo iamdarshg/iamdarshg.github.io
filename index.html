@@ -869,6 +869,68 @@
       .mesh-picker__track { scroll-behavior: auto; }
       .mesh-picker__btn, .mesh-dot { transition: none; }
     }
+
+    /* Film sheet. Secondary to the interactive viewer: it opens on demand from
+       the Code-SDR card and never replaces the canvas. The <dialog> pattern is
+       the same one already used on projects.html. */
+    .film-sheet {
+      width: min(92vw, 460px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--hero-line, rgba(255,255,255,.14));
+      border-radius: 14px;
+      background: #0b0f16;
+      color: #e8eef6;
+      overflow: hidden;
+    }
+    .film-sheet::backdrop { background: rgba(4,7,12,.78); }
+    .film-sheet__video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 720 / 1280;
+      max-height: 74vh;
+      object-fit: contain;
+      background: #05080d;
+    }
+    .film-sheet__meta { padding: 12px 14px 14px; }
+    .film-sheet__meta h2 {
+      margin: 0 0 4px;
+      font: 600 15px var(--font-display, system-ui, sans-serif);
+      letter-spacing: .01em;
+    }
+    .film-sheet__meta p {
+      margin: 0;
+      font: 400 12px/1.45 var(--font-body, system-ui, sans-serif);
+      color: #9db0c6;
+    }
+    .film-sheet__close {
+      margin-top: 10px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      font: 500 12px var(--font-body, system-ui, sans-serif);
+      cursor: pointer;
+    }
+    .film-sheet__close:hover { border-color: rgba(255,255,255,.45); }
+    .film-sheet__close:focus-visible { outline: 2px solid #6cc4ff; outline-offset: 2px; }
+
+    .mesh-card__film {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--hero-line, rgba(255,255,255,.18));
+      border-radius: 7px;
+      background: transparent;
+      color: var(--hero-muted, #9db0c6);
+      font: 500 10px/1.2 var(--font-mono, ui-monospace, monospace);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .mesh-card__film:hover { color: #e8eef6; border-color: rgba(255,255,255,.4); }
+    .mesh-card__film:focus-visible { outline: 2px solid #6cc4ff; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -943,6 +1005,8 @@
                 <span class="mesh-card__kicker">KiCad · converted export</span>
                 <h3 class="mesh-card__name">Code-SDR V2</h3>
                 <p class="mesh-card__note">Public KiCad source, display-only exterior.</p>
+                <button type="button" class="mesh-card__film" id="sdr-film-open"
+                        aria-haspopup="dialog">Watch the macro pass</button>
               </article>
             </div>
 
@@ -1110,7 +1174,24 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="/assets/js/app.js"></script>
-  <script src="/assets/js/hero-mesh.js" defer></script>
+  <dialog id="sdr-film" class="film-sheet" aria-labelledby="sdr-film-title">
+  <video class="film-sheet__video" id="sdr-film-video"
+         width="720" height="1280" preload="none" muted loop playsinline
+         controls
+         poster="assets/video/Code-SDR-Blender-macro-dense-lane-poster.jpg"
+         aria-label="Macro pass across the real Code-SDR V2 board: the gold SMA connector, then the populated chip lane">
+  </video>
+  <div class="film-sheet__meta">
+    <h2 id="sdr-film-title">Code-SDR V2 · macro pass</h2>
+    <p>Rendered from the board's own KiCad export: real connector, packages,
+       pads and silkscreen. Component bodies the source does not provide are
+       absent rather than substituted.</p>
+    <button type="button" class="film-sheet__close" id="sdr-film-close">Close</button>
+  </div>
+</dialog>
+
+<script src="/assets/js/hero-mesh.js" defer></script>
   <script src="/assets/js/hero-picker.js" defer></script>
+<script src="/assets/js/hero-film.js" defer></script>
 </body>
 </html>
