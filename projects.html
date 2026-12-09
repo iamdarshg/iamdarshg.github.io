@@ -221,6 +221,15 @@
       background: #e3a72f;
     }
 
+    .cu-end {
+      color: var(--ink-body);
+    }
+
+    .cu-end b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
     .cu-meta {
       color: var(--ink-body);
     }
@@ -608,14 +617,16 @@
               <div class="cu-detail" data-replay>
                 <div class="cu-labels">
                   <span><i class="cu-key cu-key--sig"></i>Copperline track</span>
-                  <span class="cu-meta">Registered macro · 1.8 mm · seed 42</span>
+                  <span class="cu-end"><b>R8</b> resistor</span>
+                  <span class="cu-end"><b>D3</b> power LED</span>
+                  <span class="cu-meta">Macro · seed 42</span>
                   <button type="button" class="cu-replay" data-replay-button hidden>Replay</button>
                 </div>
                 <object type="image/svg+xml" data="/assets/images/workbench/mitayi-d3-r8.svg" class="cu-object" aria-label="Registered close view around R8 and D3 on the real board file: muted existing copper and pads with component bodies, and one bright gold Copperline segment growing 1.8 mm from R8 to D3"></object>
               </div>
-              <figcaption><b>Fig. 1</b> The detail frame is the same board file at 1.8 mm, where a track from R8 to LED D3 drawn by Copperline is grafted in and grows pad to pad.
-                <span class="source">Whole-board KiCad DRC: selected net closes, violations 141 → 141, zero new signatures. The detail's muted copper is the board's own real copper; the gold segment is the only added one, and the growth is a replay of the generated segment, not the router's search order.
-                  <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">Board source, commit 63bb09da, MIT</a>.</span>
+              <figcaption><b>Fig. 1</b> A 1.8 mm track from R8 to the D3 power LED, drawn by Copperline and grafted into the real Mitayi Pico r0.5 board file.
+                <span class="source">The gold segment is the only added one; the muted copper is the board's own. The growth replays the generated segment rather than the router's search order, and
+                  <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">the board source is pinned at commit 63bb09da (MIT)</a>.</span>
               </figcaption>
             </figure>
             <p><b>My part:</b> the router, its JSON interface, and the verification and reporting around it.</p>
@@ -699,6 +710,8 @@
       <dl class="d-facts">
         <div><dt>Documented state</dt><dd>v0.1.0, DSN in and SES out</dd></div>
         <div><dt>Board material</dt><dd>Not published</dd></div>
+        <div><dt>KiCad DRC, whole board</dt><dd>141 to 141 markers, 0 new</dd></div>
+        <div><dt>Selected net</dt><dd>Closed, R8 to D3</dd></div>
       </dl>
       <div class="d-body">
         <h4>What is public</h4>
