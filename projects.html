@@ -177,6 +177,27 @@
       max-width: 760px;
     }
 
+    .cu-context {
+      margin-bottom: 18px;
+    }
+
+    .cu-context img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border: 1px solid var(--line-strong);
+    }
+
+    .cu-context-cap {
+      margin: 8px 0 0;
+      color: var(--ink-body);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
     .cu-labels {
       display: flex;
       flex-wrap: wrap;
@@ -198,10 +219,6 @@
 
     .cu-key--sig {
       background: #e3a72f;
-    }
-
-    .cu-key--gnd {
-      background: #d9d2c3;
     }
 
     .cu-meta {
@@ -228,7 +245,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 640 / 970;
       border: 1px solid var(--line-strong);
       background: #0b1016;
     }
@@ -583,17 +600,22 @@
 
           <section class="w-lead" aria-labelledby="lead-h">
             <h2 id="lead-h"><a href="#lead-h" data-project="copperline">Copperline</a></h2>
-            <figure class="w-artifact cu-figure" data-replay>
-              <div class="cu-labels" aria-hidden="false">
-                <span><i class="cu-key cu-key--sig"></i>SIG1</span>
-                <span><i class="cu-key cu-key--gnd"></i>GND</span>
-                <span class="cu-meta">20 mm board · seed 42</span>
-                <button type="button" class="cu-replay" data-replay-button hidden>Replay</button>
+            <figure class="w-artifact cu-figure">
+              <div class="cu-context">
+                <img src="/assets/images/workbench/mitayi-pico-r0.5-macro.png" alt="The populated Mitayi Pico r0.5 board: RP2040 package, buttons, USB-C and the stock copper and silkscreen" width="900" height="1199" loading="lazy" />
+                <p class="cu-context-cap"><b>Stock board.</b> The real, populated Mitayi Pico r0.5, rendered from its own KiCad file. No Copperline routing shown at this zoom.</p>
               </div>
-              <object type="image/svg+xml" data="/assets/images/workbench/copperline-obstacle-detour.svg" class="cu-object" aria-label="A 20 by 20 mm two-layer board with one dashed keepout, four pads and nine copper traces from the committed Copperline output, drawn one after another from each source pad around the keepout to the far pad"></object>
-              <figcaption><b>Fig. 1</b> Copper growing around a wall on the public synthetic fixture <code>obstacle_detour</code>, seed 42: 9 traces, 2 nets, all 4 pads connected.
-                <span class="source">A replay of the committed route output, not the router's execution order. Checked with <code>router verify</code>: connected, legal, no violations.
-                  <a href="https://github.com/iamdarshg/copperline/blob/2b854a3d7e8e8f1a2f11771da6d59333610bd8e0/fixtures/obstacle_detour.json">Fixture input at commit 2b854a3</a>.</span>
+              <div class="cu-detail" data-replay>
+                <div class="cu-labels">
+                  <span><i class="cu-key cu-key--sig"></i>Copperline track</span>
+                  <span class="cu-meta">Registered macro · 1.8 mm · seed 42</span>
+                  <button type="button" class="cu-replay" data-replay-button hidden>Replay</button>
+                </div>
+                <object type="image/svg+xml" data="/assets/images/workbench/mitayi-d3-r8.svg" class="cu-object" aria-label="Registered close view around R8 and D3 on the real board file: muted existing copper and pads with component bodies, and one bright gold Copperline segment growing 1.8 mm from R8 to D3"></object>
+              </div>
+              <figcaption><b>Fig. 1</b> The detail frame is the same board file at 1.8 mm, where a track from R8 to LED D3 drawn by Copperline is grafted in and grows pad to pad.
+                <span class="source">Whole-board KiCad DRC: selected net closes, violations 141 → 141, zero new signatures. The detail's muted copper is the board's own real copper; the gold segment is the only added one, and the growth is a replay of the generated segment, not the router's search order.
+                  <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">Board source, commit 63bb09da, MIT</a>.</span>
               </figcaption>
             </figure>
             <p><b>My part:</b> the router, its JSON interface, and the verification and reporting around it.</p>
@@ -797,7 +819,7 @@
         traces.forEach(function (t) { t.style.transition = "none"; t.style.strokeDasharray = "1 1"; t.style.strokeDashoffset = "1"; });
         void obj.getBoundingClientRect();
         traces.forEach(function (t, i) {
-          t.style.transition = "stroke-dashoffset 480ms linear " + (i * step) + "ms";
+          t.style.transition = "stroke-dashoffset " + (traces.length > 3 ? 480 : 1200) + "ms linear " + (i * step) + "ms";
           t.style.strokeDashoffset = "0";
         });
         setTimeout(finish, traces.length * step + 600);
