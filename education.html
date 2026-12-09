@@ -3,244 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Education &amp; Experience | Darsh Gupta</title>
-  <meta name="description" content="Grade 12 at NPS HSR (CBSE PCMC), the Minvayu FabLab internship, Model UN and aerospace programmes, and the research threads built alongside schoolwork." />
+  <title>Education &amp; experience | Darsh Gupta</title>
+  <meta name="description" content="Education and experience for Darsh Gupta: grade 12 at NPS HSR on the CBSE PCMC track, the Minvayu FabLab internship, competitions, and the research threads built alongside school." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
     /* ------------------------------------------------------------------
-       Route-local styles only. An academic record, set the way a transcript
-       is set: a standing block at the top, then dated rows. One real
-       photograph, captioned as a bench photo, is the only image here.
-       Removed from the previous version: the radar overlay, the invented
-       latitude/longitude panel, the reused-photo duplicates, the em, the
-       uppercase mono labels on every block. 4px rhythm throughout.
+       Education & experience, round 2. Title, one compact factual line,
+       then the dated record first because that is what a reader came for.
+       Learning tracks and research threads follow as secondary context.
+       Same shell and spacing rhythm as the other pages.
        ------------------------------------------------------------------ */
-    .edu-page {
-      --ink-2: #a8b7c9;
+    .p2 {
+      --ink-2: var(--muted);
     }
 
-    [data-color-scheme="light"] .edu-page {
+    [data-color-scheme="light"] .p2 {
       --ink-2: #3b4a5e;
       --accent-text: #0369a1;
     }
 
-    .edu-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
-      gap: clamp(32px, 5vw, 80px);
-      align-items: start;
-      padding: 0 0 32px;
-      border-bottom: 1px solid var(--line-strong);
+    .p2-title {
+      margin: 36px 0 10px;
+      font: 600 clamp(40px, 6vw, 64px)/1 var(--font-display);
+      letter-spacing: -0.03em;
     }
 
-    .edu-title {
-      margin: 20px 0 24px;
-      font: 400 clamp(44px, 6.4vw, 88px)/0.96 var(--font-editorial);
-      letter-spacing: -0.035em;
-    }
-
-    .edu-title span {
-      display: block;
-      color: var(--accent);
-    }
-
-    .edu-lede {
-      max-width: 56ch;
-      color: var(--ink-2);
-      font-size: 17.5px;
-      line-height: 1.66;
-    }
-
-    .edu-lede strong {
+    .p2-fact {
+      max-width: 66ch;
       color: var(--text);
-      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .p2-fact span {
+      color: var(--ink-2);
+    }
+
+    .p2-deck {
+      max-width: 62ch;
+      margin-top: 12px;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.6;
     }
 
     .record {
+      margin-top: 36px;
       border-top: 2px solid var(--line-strong);
     }
 
-    .record div {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      gap: 16px;
+    .record-head {
+      display: flex;
       align-items: baseline;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 6px;
     }
 
-    .record span {
+    .record-head h2 {
+      font: 600 22px var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .record-head span {
       color: var(--ink-2);
-      font-size: 15px;
+      font-size: 16px;
     }
 
-    .record strong {
-      display: block;
+    .when {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 6px 24px;
+      padding: 18px 0 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .when__date {
       color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .when__date small {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-2);
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .when h3 {
       font: 600 20px/1.3 var(--font-display);
       letter-spacing: -0.012em;
     }
 
-    .record small {
-      display: block;
-      margin-top: 4px;
+    .when p {
+      max-width: 66ch;
+      margin-top: 6px;
       color: var(--ink-2);
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .when .outcome {
+      color: var(--text);
     }
 
     .block {
-      margin-top: 48px;
-      padding-top: 16px;
+      margin-top: 40px;
+      padding-top: 20px;
       border-top: 2px solid var(--line-strong);
       scroll-margin-top: 96px;
     }
 
-    .block-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 20px;
-    }
-
-    .block-head h2 {
-      font: 600 26px var(--font-display);
+    .block h2 {
+      font: 600 22px var(--font-display);
       letter-spacing: -0.02em;
     }
 
-    .block-head span {
-      color: var(--ink-2);
-      font: 500 13px var(--font-mono);
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+      margin-top: 8px;
     }
-
-    /* ---------- learning tracks: two-column rows, no cards ---------- */
-    .track-note {
-      margin: -4px 0 8px;
-      color: var(--ink-2);
-      font-size: 15.5px;
-      line-height: 1.6;
-    }
-
 
     .track {
-      display: grid;
-      grid-template-columns: 168px minmax(0, 1fr);
-      gap: 28px;
-      padding: 28px 0;
+      padding: 16px 0 18px;
       border-top: 1px solid var(--line);
-    }
-
-    .track figure,
-    .track .elsewhere {
-      grid-row: 1 / span 2;
-    }
-
-    .track img {
-      display: block;
-      width: 168px;
-      height: 126px;
-      object-fit: cover;
-      border: 1px solid var(--line-strong);
-      filter: grayscale(0.35) contrast(1.05);
-    }
-
-    .track figcaption {
-      margin-top: 8px;
-      color: var(--ink-2);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .track .elsewhere {
-      display: block;
-      width: 168px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.55;
-    }
-
-    .track .elsewhere b {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--ink-2);
-      font-size: 14px;
-      font-weight: 400;
     }
 
     .track h3 {
-      font: 600 22px/1.25 var(--font-display);
-      letter-spacing: -0.015em;
+      font: 600 18px/1.3 var(--font-display);
     }
 
     .track p {
-      max-width: 62ch;
-      margin-top: 10px;
+      max-width: 60ch;
+      margin-top: 6px;
       color: var(--ink-2);
       font-size: 16.5px;
-      line-height: 1.66;
-    }
-
-    .track .where {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      margin-top: 10px;
-      color: var(--text);
-      font-size: 15px;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .track .where:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* ---------- method: five stages, ruled ---------- */
-    .method {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .method div {
-      padding: 20px 20px 24px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .method div + div {
-      padding-left: 20px;
-      border-left: 1px solid var(--line);
-    }
-
-    .method h3 {
-      font: 600 17px/1.3 var(--font-display);
-      letter-spacing: -0.01em;
-    }
-
-    .method p {
-      margin-top: 8px;
-      color: var(--ink-2);
-      font-size: 15.5px;
       line-height: 1.6;
     }
 
-    /* ---------- research threads ---------- */
+    .track .with {
+      color: var(--ink-2);
+    }
+
+    .threads {
+      margin-top: 8px;
+    }
+
     .thread {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 180px;
-      gap: 8px 28px;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 4px 24px;
       align-items: baseline;
-      padding: 22px 0;
+      padding: 16px 0 18px;
       border-top: 1px solid var(--line);
     }
 
     .thread h3 {
-      font: 600 22px/1.25 var(--font-display);
-      letter-spacing: -0.015em;
+      font: 600 18px/1.3 var(--font-display);
     }
 
     .thread p {
@@ -248,201 +172,154 @@
       max-width: 66ch;
       color: var(--ink-2);
       font-size: 16.5px;
-      line-height: 1.66;
-    }
-
-    .thread .where {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: start;
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      color: var(--text);
-      font-size: 15px;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .thread .where:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .thread .where.plain {
-      border-bottom: 0;
-      color: var(--ink-2);
-    }
-
-    /* ---------- timeline ---------- */
-    .tl {
-      display: grid;
-      grid-template-columns: 120px minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 28px;
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .tl__year {
-      color: var(--text);
-      font: 500 16px var(--font-mono);
-    }
-
-    .tl__year small {
-      display: block;
-      margin-top: 4px;
-      color: var(--ink-2);
-      font: 400 14.5px var(--font-sans);
-    }
-
-    .tl h3 {
-      font: 600 20px/1.3 var(--font-display);
-      letter-spacing: -0.012em;
-    }
-
-    .tl p {
-      margin-top: 6px;
-      color: var(--ink-2);
-      font-size: 16px;
-      line-height: 1.62;
-    }
-
-    .tl__note {
-      color: var(--ink-2);
-      font-size: 15.5px;
       line-height: 1.6;
     }
 
-    .edu-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line-strong);
+    .thread .state {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      color: var(--accent-text);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .bench {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bench img {
+      display: block;
+      width: 168px;
+      height: 126px;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+    }
+
+    .bench figcaption {
+      margin-top: 8px;
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .bench p {
+      max-width: 66ch;
+      color: var(--ink-2);
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .p2-next {
+      margin-top: 32px;
       color: var(--ink-2);
       font-size: 16px;
     }
 
-    .edu-foot nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 28px;
-    }
-
-    .edu-foot a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
+    .p2-next a {
       border-bottom: 1px solid var(--line-strong);
       color: var(--text);
-      font-size: 15.5px;
     }
 
-    .edu-foot a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    @media (max-width: 1080px) {
-      .edu-head {
+    @media (max-width: 820px) {
+      .tracks {
         grid-template-columns: 1fr;
-      }
-      .method {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .method div + div {
-        padding-left: 0;
-        border-left: 0;
-      }
-      .method div:nth-child(even) {
-        padding-left: 20px;
-        border-left: 1px solid var(--line);
-      }
-      .tl {
-        grid-template-columns: 104px minmax(0, 1fr);
-      }
-      .tl__note {
-        grid-column: 2;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .edu-title {
-        font-size: clamp(38px, 11vw, 52px);
-      }
-      .edu-lede,
-      .track p,
-      .thread p,
-      .tl p {
-        font-size: 16px;
-      }
-      .record div {
-        grid-template-columns: 1fr;
-        gap: 2px;
-        padding: 14px 0;
-      }
-      .track {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      .track img,
-      .track .elsewhere {
-        width: 100%;
-      }
-      .track figure,
-      .track .elsewhere {
-        grid-row: auto;
-      }
-      .track img {
-        height: auto;
-        aspect-ratio: 16 / 10;
-      }
-      .method {
-        grid-template-columns: 1fr;
-      }
-      .method div,
-      .method div:nth-child(even) {
-        padding-left: 0;
-        border-left: 0;
+        gap: 0;
       }
       .thread {
         grid-template-columns: 1fr;
       }
-      .thread .where {
+      .thread .state {
         grid-column: 1;
         grid-row: auto;
       }
-      .tl {
+      .when {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 2px;
       }
-      .tl__note {
-        grid-column: 1;
+      .when__date {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
       }
-      .block {
-        margin-top: 56px;
+      .when__date small {
+        display: inline;
+        margin: 0;
+      }
+      .bench {
+        grid-template-columns: 1fr;
+      }
+      .bench img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
       }
     }
 
-    [data-color-scheme="light"] .edu-page .edu-title span,
-    [data-color-scheme="light"] .edu-page .elsewhere b {
-      color: var(--accent-text);
+    @media (max-width: 700px) {
+      .p2-title {
+        margin-top: 28px;
+      }
+      .p2-fact {
+        font-size: 17px;
+      }
+      .p2-deck,
+      .when p,
+      .track p,
+      .thread p,
+      .bench p {
+        font-size: 16px;
+      }
+      .track .with,
+      .when__date small,
+      .bench figcaption,
+      .p2-next {
+        font-size: 16px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
     }
 
-    /* footer links are 12px prose: the ink-tuned accent is too light on paper */
-    [data-color-scheme="light"] footer a,
-    [data-color-scheme="light"] footer .footer-links a:hover {
-      color: var(--ink-2);
+    /* The header is the shared chrome. These three rules only raise it to the
+       same type floor as the pages (name 16px, nav 16px, tag 16px) and drop the
+       monospace tag; every selector is a class that shared.css already defines,
+       so a later homepage change to those classes still styles this header. */
+    .logo-name {
+      font: 600 16px/1.2 var(--font-display);
     }
 
-    [data-color-scheme="light"] footer a:hover {
-      color: var(--accent-text);
+    .logo-tag {
+      font: 400 16px/1.3 var(--font-sans);
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      font: 500 16px var(--font-sans);
+    }
+
+    /* The shared footer line is set at 12px in a faded grey that falls below AA on
+       this surface. Normal ink at body size fixes it without touching shared assets. */
+    footer > span,
+    footer > span #year {
+      color: var(--text);
+      font: 400 16px/1.5 var(--font-sans);
     }
   </style>
 </head>
-<body class="edu-page">
+<body class="p2">
   <div id="top" class="container">
     <header>
       <a href="/" class="logo-mark" style="text-decoration: none;">
@@ -467,166 +344,106 @@
     </header>
 
     <main>
-      <div class="edu-head">
-        <div>
-          <h1 class="edu-title">Darsh <span>Gupta</span></h1>
-          <p class="edu-lede">
-            Grade 12 in Bengaluru, working at the intersection of aerospace, RF, firmware, SDR, and machine learning.
-            <strong>This page is the through-line</strong>: what I am studying, how I work, where I have worked, and which problems I keep choosing on purpose.
-          </p>
+
+      <h1 class="p2-title">Education &amp; experience</h1>
+      <p class="p2-fact">Grade 12 · National Public School, HSR Layout · CBSE PCMC <span>(physics, chemistry, maths, computer science), applying to aerospace and mechanical engineering</span></p>
+      <p class="p2-deck">The dated record comes first, then the learning tracks and research threads that run alongside school.</p>
+
+      <div id="timeline" class="record" data-experience aria-labelledby="record-h">
+        <div class="record-head">
+          <h2 id="record-h">Dated record</h2>
+          <span>Most recent first</span>
         </div>
-        <div class="record" aria-label="At a glance">
-          <div><span>School</span><div><strong>NPS HSR</strong><small>National Public School, HSR Layout, Bengaluru</small></div></div>
-          <div><span>Track</span><div><strong>CBSE PCMC</strong><small>Physics, Chemistry, Mathematics, Computer Science</small></div></div>
-          <div><span>Year</span><div><strong>Grade 12</strong><small>Applying to aerospace and mechanical engineering</small></div></div>
+
+        <div class="when">
+          <div class="when__date">2026<small>Current</small></div>
+          <div>
+            <h3>Grade 12 / independent builder</h3>
+            <p>A control-board stack, an open radio platform, machine-learning studies, and the stretch from coursework into aerospace systems thinking.</p>
+            <p class="outcome">Integration is the thread now: hardware, analysis, firmware, and writing all feeding each other.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="block" aria-labelledby="tracks-h">
-        <div class="block-head">
-          <h2 id="tracks-h">Learning tracks</h2>
-          <span>Four threads</span>
+        <div class="when">
+          <div class="when__date">2025<small>Internship</small></div>
+          <div>
+            <h3>Minvayu FabLab internship</h3>
+            <p>Embedded and fabrication support in a working lab: printer recovery, controller work, and practical debugging under time pressure.</p>
+            <p class="outcome">Where working on hardware stopped being abstract and started meaning responsibility.</p>
+          </div>
         </div>
-        <p class="track-note">Only the bench photograph is a real image from my work. The other three tracks carry no illustration, because no publishable figure exists for them yet.</p>
 
-        <article class="track">
-          <figure>
-            <img src="/assets/images/field/IMG_9F899C38-89DF-446E-BFB1-46FE287B91C3.jpeg" alt="Three ESP32 development boards sitting on a breadboard on a desk" width="168" height="126" loading="lazy" />
-            <figcaption>Bench photo from my desk: three ESP32 boards on a breadboard.</figcaption>
-          </figure>
+        <div class="when">
+          <div class="when__date">2023–2024<small>Competitions</small></div>
           <div>
-            <h3>Embedded systems</h3>
-            <p>Aircraft architecture, control intuition, embedded bring-up, and the practical discipline of getting boards, sensors, and telemetry to cooperate.</p>
-            <a class="where" href="/projects.html#code-sdr">See the hardware work →</a>
+            <h3>Competitions, MUNs, and early aerospace programmes</h3>
+            <p>Skill Titans recognition, HMUN in 2023 and 2024, IIT Techfest MUN, and Astro Space Camp.</p>
+            <p class="outcome">The communication layer became a skill rather than an afterthought.</p>
           </div>
-        </article>
-
-        <article class="track">
-          <div class="elsewhere"><b>Working with</b>Hardware description languages · high-speed capture · real-time signal paths</div>
-          <div>
-            <h3>Radio and chip design</h3>
-            <p>Designing logic on programmable chips, thinking about front-end constraints, capture throughput, and how a signal-processing idea turns into a hardware constraint.</p>
-            <a class="where" href="/projects.html#code-sdr">The open radio project →</a>
-          </div>
-        </article>
-
-        <article class="track">
-          <div class="elsewhere"><b>Working with</b>Python · machine-learning models · comparison baselines</div>
-          <div>
-            <h3>Research and validation</h3>
-            <p>Machine-learning models for fast aerospace design screening, with a growing habit of literature review, validation, and writing clearly under technical uncertainty.</p>
-            <a class="where" href="/education.html#threads">Research threads →</a>
-          </div>
-        </article>
-
-        <article class="track">
-          <div class="elsewhere"><b>Working with</b>CBSE PCMC coursework · AP and SAT preparation</div>
-          <div>
-            <h3>School to systems</h3>
-            <p>CBSE PCMC, AP and SAT preparation, technical notes, and the translation layer between formal academics and self-directed project work.</p>
-            <a class="where" href="#timeline">Timeline →</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="block" aria-labelledby="method-h">
-        <div class="block-head">
-          <h2 id="method-h">How I work</h2>
-          <span>Five stages</span>
         </div>
-        <div class="method">
+
+        <div class="when">
+          <div class="when__date">2021+<small>Foundation</small></div>
           <div>
-            <h3>Learn the base</h3>
-            <p>Physics, maths, and coding fundamentals, enough theory to know what the equations mean in hardware terms.</p>
-          </div>
-          <div>
-            <h3>Model and predict</h3>
-            <p>Modelling, circuit planning, fluid and EM intuition, feasibility checks, tradeoffs before fabrication.</p>
-          </div>
-          <div>
-            <h3>Build and integrate</h3>
-            <p>Firmware, boards, sensors, protocols, and the unglamorous systems work that makes a project coherent.</p>
-          </div>
-          <div>
-            <h3>Test and validate</h3>
-            <p>Bench testing, RF checks, debugging, logging, and the part where assumptions earn the right to stay.</p>
-          </div>
-          <div>
-            <h3>Write and iterate</h3>
-            <p>Papers, notes, repository documentation, and the next round of questions that makes the next build better.</p>
+            <h3>Foundation years</h3>
+            <p>Programming, electronics, robotics, and sensors: the long self-study runway that made later project work possible.</p>
+            <p class="outcome">Started broad, then kept narrowing toward aerospace, radio and embedded systems.</p>
           </div>
         </div>
       </div>
 
       <div id="threads" class="block" aria-labelledby="threads-h">
-        <div class="block-head">
-          <h2 id="threads-h">Research threads</h2>
-          <span>Three threads</span>
+        <h2 id="threads-h">Research threads</h2>
+        <div class="threads">
+          <div class="thread">
+            <h3>Estimation study: fast predictions from costly analysis</h3>
+            <span class="state">Paper draft</span>
+            <p>Whether trained models can stand in for a slow, expensive analysis during early screening, with the slower method kept for final confirmation.</p>
+          </div>
+          <div class="thread">
+            <h3>Generative design study</h3>
+            <span class="state">Proof of concept</span>
+            <p>A generative model that proposes candidate designs, scored automatically rather than assumed correct.</p>
+          </div>
+          <div class="thread">
+            <h3>School, AP, and SAT layer</h3>
+            <span class="state">In progress</span>
+            <p>CBSE PCMC as the academic base, with AP and SAT preparation working as extra reps in maths, physics, and technical writing.</p>
+          </div>
         </div>
-        <article class="thread">
-          <h3>Estimation study: fast predictions from costly analysis</h3>
-          <span class="where plain">Paper draft</span>
-          <p>Whether trained models can stand in for a slow, expensive analysis during early screening, with the slower method kept for final confirmation. Currently a draft; figures are not published.</p>
-        </article>
-        <article class="thread">
-          <h3>Generative design study</h3>
-          <span class="where plain">Proof of concept</span>
-          <p>A generative model that proposes candidate designs, scored automatically rather than assumed correct. The work describes itself as a proof of concept, not a validated design system.</p>
-        </article>
-        <article class="thread">
-          <h3>School, AP, and SAT layer</h3>
-          <span class="where plain">In progress</span>
-          <p>CBSE PCMC as the academic base, with AP and SAT preparation functioning less like separate checklists and more like extra reps in maths, physics, and technical writing.</p>
-        </article>
       </div>
 
-      <div id="timeline" class="block" aria-labelledby="timeline-h">
-        <div class="block-head">
-          <h2 id="timeline-h">Timeline</h2>
-          <span>Four periods</span>
+      <div class="block" aria-labelledby="tracks-h">
+        <h2 id="tracks-h">Learning tracks</h2>
+        <div class="tracks">
+          <div class="track">
+            <h3>Embedded systems</h3>
+            <p>Aircraft architecture, control intuition, embedded bring-up, and getting boards, sensors and telemetry to cooperate. <span class="with">Tools: Tools: schematics, firmware, board routing</span></p>
+          </div>
+          <div class="track">
+            <h3>Radio and chip design</h3>
+            <p>Logic on programmable chips, front-end constraints, capture throughput, and turning a signal-processing idea into a hardware constraint. <span class="with">Tools: Tools: hardware description languages, high-speed capture</span></p>
+          </div>
+          <div class="track">
+            <h3>Research and validation</h3>
+            <p>Machine-learning models for fast aerospace design screening, with literature review, validation, and writing clearly under uncertainty. <span class="with">Tools: Tools: Python, machine-learning models, comparison baselines</span></p>
+          </div>
+          <div class="track">
+            <h3>School to systems</h3>
+            <p>CBSE PCMC, AP and SAT preparation, technical notes, and the translation between formal academics and project work. <span class="with">Tools: Tools: coursework, AP and SAT preparation</span></p>
+          </div>
         </div>
-        <article class="tl">
-          <div class="tl__year">2026<small>Current</small></div>
+
+        <figure class="bench">
           <div>
-            <h3>Grade 12 / independent builder</h3>
-            <p>A control-board stack, an open radio platform, machine-learning studies, project documentation, and the stretch from school coursework into aerospace systems thinking.</p>
+            <img src="/assets/images/field/IMG_9F899C38-89DF-446E-BFB1-46FE287B91C3.jpeg" alt="Three ESP32 development boards sitting on a breadboard on a desk" width="168" height="126" loading="lazy" />
+            <figcaption>Bench photo from my desk: three ESP32 boards on a breadboard.</figcaption>
           </div>
-          <p class="tl__note">Integration is the thread now: hardware, analysis, firmware, and writing all feeding each other.</p>
-        </article>
-        <article class="tl">
-          <div class="tl__year">2025<small>Internship</small></div>
-          <div>
-            <h3>Minvayu FabLab internship</h3>
-            <p>Embedded and fabrication support in a working lab: printer recovery, controller work, and practical debugging under time pressure.</p>
-          </div>
-          <p class="tl__note">Where working on hardware stopped being abstract and started meaning responsibility.</p>
-        </article>
-        <article class="tl">
-          <div class="tl__year">2023–2024<small>Competitions</small></div>
-          <div>
-            <h3>Competitions, MUNs, and early aerospace programmes</h3>
-            <p>Skill Titans recognition, HMUN and IIT Techfest MUN, Astro Space Camp, and a growing bias toward technical work that can be explained clearly.</p>
-          </div>
-          <p class="tl__note">The communication layer became a skill rather than an afterthought.</p>
-        </article>
-        <article class="tl">
-          <div class="tl__year">2021+<small>Foundation</small></div>
-          <div>
-            <h3>Foundation years</h3>
-            <p>Programming, electronics, robotics, sensors, and the long self-study runway that made later project work possible.</p>
-          </div>
-          <p class="tl__note">Started broad, then kept narrowing toward aerospace, RF, and embedded systems.</p>
-        </article>
+          <p>The only photograph from the work shown on this site. Everything else here is described, because no publishable figure exists for it yet.</p>
+        </figure>
       </div>
 
-      <div class="edu-foot">
-        <span>The work behind these threads is on the <a href="/projects.html">projects page</a>.</span>
-        <nav aria-label="Next steps">
-          <a href="mailto:darshgu77@gmail.com">Email</a>
-          <a href="https://github.com/iamdarshg" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="/contact.html">Full contact sheet →</a>
-        </nav>
-      </div>
+      <p class="p2-next">The builds behind these threads are on the <a href="/projects.html">projects page</a>. Say hello from the <a href="/contact.html">contact page</a>.</p>
     </main>
 
     <footer>
