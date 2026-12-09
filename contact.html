@@ -4,178 +4,373 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact | Darsh Gupta</title>
-  <meta name="description" content="Email Darsh Gupta at darshgu77@gmail.com. A few lines about the problem are the fastest way to reach him." />
+  <meta name="description" content="Email Darsh Gupta at darshgu77@gmail.com about projects, internships or research placements." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
-    /* ------------------------------------------------------------------
-       Contact, round 2. One title, the action straight away, GitHub as the
-       secondary route, then only what is known: current availability and
-       who can speak to the work. The email appears exactly once in main.
-       ------------------------------------------------------------------ */
-    .p2 {
-      --ink-2: var(--muted);
+
+    /* Engineer's workbench, page-local. A solid page, one reading column, a
+       narrow index rail, near-square boxes and hairlines only where a line groups
+       something. Colour comes from the shared theme tokens; state words use the
+       theme accent and the two AA-safe ink tokens below. */
+    :root {
+      --ink-body: #d5dae1;
+      --ink-line: #69737f;
     }
 
-    [data-color-scheme="light"] .p2 {
-      --ink-2: #3b4a5e;
-      --accent-text: #0369a1;
+    [data-color-scheme="light"] {
+      --ink-body: #2f3947;
+      --ink-line: #8b95a3;
     }
 
-    .p2-title {
-      margin: 36px 0 24px;
-      font: 600 clamp(40px, 6vw, 64px)/1 var(--font-display);
-      letter-spacing: -0.03em;
+    body.w-pg,
+    body.e-pg,
+    body.i-pg,
+    body.c-pg {
+      background: var(--bg);
     }
 
-    .action {
-      display: block;
-      padding: 22px 0 24px;
-      border-top: 2px solid var(--line-strong);
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-      font: 600 clamp(26px, 4.4vw, 46px)/1.1 var(--font-display);
-      letter-spacing: -0.03em;
-      overflow-wrap: anywhere;
+    .w-wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 0 0 64px;
     }
 
-    .action small {
-      display: block;
-      margin-top: 10px;
-      color: var(--ink-2);
-      font: 400 16px/1.5 var(--font-sans);
-      letter-spacing: 0;
+    body > .w-wrap > header,
+    .w-bar {
+      width: auto;
     }
 
-    .action:hover {
-      color: var(--accent);
+    header {
+      margin-bottom: 24px;
     }
 
-    .secondary {
+    .w-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0 28px;
-      margin-top: 4px;
-    }
-
-    .secondary a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--text);
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-line);
       font-size: 16px;
-      border-bottom: 1px solid var(--line-strong);
     }
 
-    .secondary a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .block {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 2px solid var(--line-strong);
-    }
-
-    .block h2 {
-      font: 600 22px var(--font-display);
-      letter-spacing: -0.02em;
-    }
-
-    .block .lines {
-      display: grid;
-      gap: 10px;
-      max-width: 66ch;
-      margin-top: 12px;
-      color: var(--ink-2);
-      font-size: 17px;
-      line-height: 1.6;
-    }
-
-    .block .lines b {
+    .w-bar b {
       color: var(--text);
       font-weight: 500;
     }
 
-    .refs {
+    /* the two-column grid: one reading column, one quiet rail */
+    .w-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 32px;
-      margin-top: 8px;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 0 56px;
+      align-items: start;
     }
 
-    .ref {
-      padding: 16px 0 18px;
-      border-top: 1px solid var(--line);
+    .w-main {
+      min-width: 0;
     }
 
-    .ref strong {
-      display: block;
-      color: var(--text);
-      font: 600 17px var(--font-display);
-    }
-
-    .ref span {
-      display: block;
-      margin-top: 2px;
-      color: var(--ink-2);
-      font-size: 16px;
-    }
-
-    .ref p {
-      max-width: 46ch;
-      margin-top: 8px;
-      color: var(--ink-2);
+    .w-rail {
+      padding-top: 4px;
+      color: var(--ink-line);
       font-size: 16px;
       line-height: 1.55;
     }
 
-    .p2-next {
-      margin-top: 32px;
-      color: var(--ink-2);
+    .w-rail h2 {
+      margin: 0 0 10px;
+      color: var(--text);
       font-size: 16px;
+      font-weight: 500;
     }
 
-    .p2-next a {
-      border-bottom: 1px solid var(--line-strong);
+    .w-rail ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .w-rail li {
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-rail li:first-child {
+      border-top: 0;
+    }
+
+    .w-rail a {
+      color: var(--ink-body);
+    }
+
+    .w-rail a:hover {
+      color: var(--accent);
+    }
+
+    .w-rail .is-empty {
+      color: var(--ink-line);
+    }
+
+    .w-title {
+      margin: 0 0 6px;
+      font: 600 clamp(30px, 4.4vw, 46px)/1.08 var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .w-line {
+      max-width: 60ch;
+      margin: 0;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .w-hair {
+      margin: 22px 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-lead {
+      margin: 22px 0 0;
+    }
+
+    .w-lead h2 {
+      margin: 0 0 8px;
+      font: 600 22px/1.25 var(--font-display);
+      letter-spacing: -0.015em;
+    }
+
+    .w-lead h2 a {
       color: var(--text);
     }
 
-    @media (max-width: 820px) {
-      .refs {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+    .w-lead p {
+      max-width: 64ch;
+      margin: 0 0 10px;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.62;
     }
 
-    @media (max-width: 700px) {
-      .p2-title {
-        margin-top: 28px;
-      }
-      .block .lines {
-        font-size: 16px;
-      }
-      .ref p,
-      .p2-next {
-        font-size: 16px;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.001ms !important;
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
+    .w-lead .tag {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-body);
+      font-size: 16px;
     }
 
-    /* The header is the shared chrome. These three rules only raise it to the
-       same type floor as the pages (name 16px, nav 16px, tag 16px) and drop the
-       monospace tag; every selector is a class that shared.css already defines,
-       so a later homepage change to those classes still styles this header. */
+    .w-lead .tag i {
+      color: var(--ink-body);
+      font-style: normal;
+    }
+
+    .w-artifact {
+      margin: 20px 0 0;
+      max-width: 760px;
+    }
+
+    .w-artifact img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line-strong);
+      background: #0d1117;
+    }
+
+    .w-artifact figcaption {
+      margin-top: 10px;
+      max-width: 72ch;
+      color: var(--ink-line);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .w-artifact figcaption b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .w-index {
+      margin-top: 40px;
+    }
+
+    .w-index h2 {
+      margin: 0 0 4px;
+      font: 600 20px var(--font-display);
+    }
+
+    .w-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 2px 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .w-row:first-of-type {
+      border-top: 0;
+    }
+
+    .w-row .date {
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .w-row h3 {
+      margin: 0;
+      font: 600 18px/1.3 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .w-row h3 a {
+      color: var(--text);
+    }
+
+    .w-row p {
+      grid-column: 2;
+      margin: 2px 0 0;
+      max-width: 62ch;
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    .w-row .state {
+      grid-column: 2;
+      margin-top: 2px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .w-next {
+      margin-top: 32px;
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .w-next a {
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--accent);
+    }
+
+    /* the sheet, kept from the reviewed build, restyled to this page's language */
+    .sheet {
+      width: min(760px, calc(100% - 32px));
+      max-height: calc(100svh - 48px);
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: var(--bg-2);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    .sheet::backdrop {
+      background: rgba(3, 6, 12, 0.86);
+    }
+
+    .sheet__bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .sheet__close {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .sheet__close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sheet__body {
+      display: grid;
+      gap: 18px;
+      padding: 26px;
+    }
+
+    .d-title {
+      font: 600 26px/1.2 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .d-area {
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .d-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .d-facts div {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .d-facts dt {
+      margin-bottom: 4px;
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .d-facts dd {
+      margin: 0;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .d-body {
+      display: grid;
+      gap: 6px;
+    }
+
+    .d-body h4 {
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .d-body ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .d-body li {
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    /* header and footer, page-local: normal ink at body size */
     .logo-name {
       font: 600 16px/1.2 var(--font-display);
     }
@@ -189,17 +384,148 @@
       font: 500 16px var(--font-sans);
     }
 
-    /* The shared footer line is set at 12px in a faded grey that falls below AA on
-       this surface. Normal ink at body size fixes it without touching shared assets. */
+    footer,
     footer > span,
-    footer > span #year {
-      color: var(--text);
+    footer > span #year,
+    .footer-links a {
+      color: var(--ink-body);
       font: 400 16px/1.5 var(--font-sans);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+
+    @media (max-width: 560px) {
+      /* labels share the row evenly; they may wrap, the row never crowds the toggle */
+      .nav-links {
+        display: flex;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 8px;
+      }
+      .nav-links a {
+        font-size: 16px;
+        white-space: nowrap;
+        padding: 2px 0;
+      }
+      header > div:last-child {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px !important;
+      }
+      .nav-links a[aria-current="page"]::after,
+      .nav-links a:hover::after {
+        bottom: -4px;
+      }
+    }
+
+    /* prose in normal ink; the accent marks links only, once each block is read */
+    .w-line a,
+    .w-lead p a {
+      color: var(--accent);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .w-line a:hover,
+    .w-lead p a:hover,
+    .w-next a:hover {
+      color: var(--text);
+    }
+
+    .w-artifact figcaption b,
+    .w-artifact .source {
+      color: var(--ink-body);
+    }
+
+    .w-artifact .source {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .w-wrap {
+        width: min(100% - 32px, 1080px);
+      }
+      .w-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+      .w-rail {
+        order: 2;
+      }
+      .w-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .w-row p,
+      .w-row .state {
+        grid-column: 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .w-title {
+        font-size: 30px;
+      }
+      .w-line,
+      .w-lead p {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* contact: the two actions, as page-local classes so the body carries no styles */
+    .c-mail {
+      margin: 26px 0 8px;
+    }
+
+    .c-mail a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 56px;
+      padding: 0 2px;
+      border-bottom: 2px solid var(--accent);
+      color: var(--text);
+      font: 600 clamp(22px, 3.6vw, 34px)/1.2 var(--font-display);
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .c-mail a:hover {
+      color: var(--accent);
+    }
+
+    .c-git {
+      padding-top: 6px;
+    }
+
+    .c-git a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text);
+      border-bottom: 1px solid var(--line-strong);
     }
   </style>
 </head>
-<body class="p2">
-  <div id="top" class="container">
+<body class="c-pg">
+  <div id="top" class="w-wrap">
     <header>
       <a href="/" class="logo-mark" style="text-decoration: none;">
         <div class="logo-badge" aria-hidden="true"><span>D</span></div>
@@ -223,49 +549,30 @@
     </header>
 
     <main>
+      <div class="w-grid">
+        <div class="w-main">
+          <h1 class="w-title">Contact</h1>
+          <p class="w-line">I answer questions about the projects and about internships or research placements. A few lines about the problem is the most useful first message.</p>
 
-      <h1 class="p2-title">Contact</h1>
-
-      <a class="action" href="mailto:darshgu77@gmail.com">darshgu77@gmail.com
-        <small>The fastest way to reach me. A few lines about the problem is more useful than a role title.</small>
-      </a>
-
-      <div class="secondary">
-        <a href="https://github.com/iamdarshg" target="_blank" rel="noopener noreferrer">GitHub · @iamdarshg</a>
-        <a href="/projects.html">Projects page</a>
-      </div>
-
-      <div class="block" aria-labelledby="status-h">
-        <h2 id="status-h">Right now</h2>
-        <div class="lines">
-          <p><b>Availability</b> Open to questions about internships and research placements.</p>
-          <p><b>Based in</b> Bengaluru, India.</p>
-          <p><b>Studying</b> Grade 12 at National Public School, HSR Layout, on the CBSE PCMC track.</p>
+          <p class="c-mail">
+            <a href="mailto:darshgu77@gmail.com">darshgu77@gmail.com</a>
+          </p>
+          <p class="w-line c-git">
+            <a href="https://github.com/iamdarshg" target="_blank" rel="noopener noreferrer">GitHub: @iamdarshg</a>
+          </p>
         </div>
+
+        <aside class="w-rail" aria-label="References">
+          <h2>References</h2>
+          <ul>
+            <li>Sujay Sreedhar, Co-Founder &amp; CEO, Genex Space: aerospace education mentor and project advisor</li>
+            <li>Jorge Ayarza, Founder, Minvayu FabLab: internship supervisor and embedded systems reference</li>
+            <li>School references, National Public School: available on request</li>
+          </ul>
+        </aside>
       </div>
 
-      <div class="block" aria-labelledby="refs-h">
-        <h2 id="refs-h">People who can speak to the work</h2>
-        <div class="refs">
-          <div class="ref">
-            <strong>Sujay Sreedhar</strong>
-            <span>Co-Founder &amp; CEO, Genex Space</span>
-            <p>Aerospace education mentor and project advisor.</p>
-          </div>
-          <div class="ref">
-            <strong>Jorge Ayarza</strong>
-            <span>Founder, Minvayu FabLab</span>
-            <p>Internship supervisor and embedded systems reference.</p>
-          </div>
-          <div class="ref">
-            <strong>School references</strong>
-            <span>National Public School</span>
-            <p>Available on request.</p>
-          </div>
-        </div>
-      </div>
-
-      <p class="p2-next">What the work looks like is on the <a href="/projects.html">projects page</a>, with the full record on <a href="/education.html">education and experience</a>.</p>
+      <p class="w-next">Where the work shows is on <a href="/projects.html">projects</a>.</p>
     </main>
 
     <footer>

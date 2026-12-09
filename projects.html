@@ -4,172 +4,261 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Darsh Gupta</title>
-  <meta name="description" content="Six builds by Darsh Gupta, each stating its real status, what can be checked, and what is still unproven." />
+  <meta name="description" content="Copperline, a public headless circuit-board router, plus the projects that surround it, each stated at its real status." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
-    /* ------------------------------------------------------------------
-       Projects, round 2. A plain title, a repository index, then one
-       scanned column of entries with the first real one above the fold.
-       Product name, current section and a quieter meta line give every
-       page the same left-aligned rhythm. Flat surface, one accent used for
-       state words only. No cards, chips, pills or depth effects.
-       ------------------------------------------------------------------ */
-    .p2 {
-      --ink-2: var(--muted);
-      --ink-3: var(--muted);
+
+    /* Engineer's workbench, page-local. A solid page, one reading column, a
+       narrow index rail, near-square boxes and hairlines only where a line groups
+       something. Colour comes from the shared theme tokens; state words use the
+       theme accent and the two AA-safe ink tokens below. */
+    :root {
+      --ink-body: #d5dae1;
+      --ink-line: #69737f;
     }
 
-    [data-color-scheme="light"] .p2 {
-      --ink-2: #3b4a5e;
-      --ink-3: #52627a;
+    [data-color-scheme="light"] {
+      --ink-body: #2f3947;
+      --ink-line: #8b95a3;
     }
 
-    [data-color-scheme="light"] .p2 {
-      --accent-text: #0369a1;
+    body.w-pg,
+    body.e-pg,
+    body.i-pg,
+    body.c-pg {
+      background: var(--bg);
     }
 
-    .p2-title {
-      margin: 36px 0 8px;
-      font: 600 clamp(40px, 6vw, 64px)/1 var(--font-display);
-      letter-spacing: -0.03em;
+    .w-wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 0 0 64px;
     }
 
-    .p2-deck {
-      max-width: 62ch;
-      color: var(--ink-2);
-      font-size: 17px;
-      line-height: 1.6;
+    body > .w-wrap > header,
+    .w-bar {
+      width: auto;
     }
 
-    /* index: names in one quiet row, so the entries start high */
-    .p2-index {
+    header {
+      margin-bottom: 24px;
+    }
+
+    .w-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 22px;
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .p2-index a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      color: var(--text);
-      font-size: 16px;
-      border-bottom: 1px solid transparent;
-    }
-
-    .p2-index a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .p2-index em {
-      margin-left: 8px;
-      color: var(--ink-2);
-      font-style: normal;
-      font-size: 16px;
-    }
-
-    /* entries */
-    /* scanning rhythm on pointer devices: a row lifts slightly toward its
-       reading colour; reduced-motion users get the static state */
-    @media (prefers-reduced-motion: no-preference) {
-      .p2-entry {
-        transition: border-color 160ms ease;
-      }
-      .p2-entry:hover {
-        border-bottom-color: var(--line-strong);
-      }
-    }
-
-    .p2-entries {
-      margin-top: 40px;
-      border-top: 2px solid var(--line-strong);
-    }
-
-    .p2-entry {
-      padding: 26px 0 30px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 96px;
-    }
-
-    .p2-entry h2 {
-      font: 600 clamp(22px, 2.4vw, 28px)/1.2 var(--font-display);
-      letter-spacing: -0.02em;
-    }
-
-    .p2-entry h2 a {
-      color: var(--text);
-    }
-
-    .p2-entry h2 a:hover {
-      color: var(--accent);
-    }
-
-    .p2-entry .where {
-      display: block;
-      margin-top: 6px;
-      color: var(--ink-2);
+      color: var(--ink-line);
       font-size: 16px;
     }
 
-    .p2-entry p {
-      max-width: 68ch;
-      margin-top: 12px;
-      color: var(--ink-2);
-      font-size: 17px;
-      line-height: 1.62;
-    }
-
-    .p2-entry .result {
+    .w-bar b {
       color: var(--text);
+      font-weight: 500;
     }
 
-    /* state line: the real status distinction, as words not badges */
-    .p2-entry .state {
+    /* the two-column grid: one reading column, one quiet rail */
+    .w-grid {
       display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 4px 16px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 0 56px;
+      align-items: start;
+    }
+
+    .w-main {
+      min-width: 0;
+    }
+
+    .w-rail {
+      padding-top: 4px;
+      color: var(--ink-line);
       font-size: 16px;
       line-height: 1.55;
     }
 
-    .p2-entry .state dt {
-      color: var(--accent-text);
-      font-weight: 500;
-    }
-
-    .p2-entry .state dd {
-      margin: 0;
-      max-width: 68ch;
-      color: var(--ink-2);
-    }
-
-    .p2-entry .state dd b {
+    .w-rail h2 {
+      margin: 0 0 10px;
       color: var(--text);
-      font-weight: 500;
-    }
-
-    .p2-shared {
-      margin-top: 20px;
-      color: var(--ink-2);
       font-size: 16px;
-      line-height: 1.6;
-      max-width: 68ch;
+      font-weight: 500;
     }
 
-    .p2-shared a {
-      border-bottom: 1px solid var(--line-strong);
+    .w-rail ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .w-rail li {
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-rail li:first-child {
+      border-top: 0;
+    }
+
+    .w-rail a {
+      color: var(--ink-body);
+    }
+
+    .w-rail a:hover {
+      color: var(--accent);
+    }
+
+    .w-rail .is-empty {
+      color: var(--ink-line);
+    }
+
+    .w-title {
+      margin: 0 0 6px;
+      font: 600 clamp(30px, 4.4vw, 46px)/1.08 var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .w-line {
+      max-width: 60ch;
+      margin: 0;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .w-hair {
+      margin: 22px 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-lead {
+      margin: 22px 0 0;
+    }
+
+    .w-lead h2 {
+      margin: 0 0 8px;
+      font: 600 22px/1.25 var(--font-display);
+      letter-spacing: -0.015em;
+    }
+
+    .w-lead h2 a {
       color: var(--text);
     }
 
-    /* project sheet: same behaviour, quieter surface */
+    .w-lead p {
+      max-width: 64ch;
+      margin: 0 0 10px;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.62;
+    }
+
+    .w-lead .tag {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .w-lead .tag i {
+      color: var(--ink-body);
+      font-style: normal;
+    }
+
+    .w-artifact {
+      margin: 20px 0 0;
+      max-width: 760px;
+    }
+
+    .w-artifact img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line-strong);
+      background: #0d1117;
+    }
+
+    .w-artifact figcaption {
+      margin-top: 10px;
+      max-width: 72ch;
+      color: var(--ink-line);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .w-artifact figcaption b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .w-index {
+      margin-top: 40px;
+    }
+
+    .w-index h2 {
+      margin: 0 0 4px;
+      font: 600 20px var(--font-display);
+    }
+
+    .w-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 2px 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .w-row:first-of-type {
+      border-top: 0;
+    }
+
+    .w-row .date {
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .w-row h3 {
+      margin: 0;
+      font: 600 18px/1.3 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .w-row h3 a {
+      color: var(--text);
+    }
+
+    .w-row p {
+      grid-column: 2;
+      margin: 2px 0 0;
+      max-width: 62ch;
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    .w-row .state {
+      grid-column: 2;
+      margin-top: 2px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .w-next {
+      margin-top: 32px;
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .w-next a {
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--accent);
+    }
+
+    /* the sheet, kept from the reviewed build, restyled to this page's language */
     .sheet {
       width: min(760px, calc(100% - 32px));
       max-height: calc(100svh - 48px);
@@ -196,13 +285,13 @@
       padding: 12px 20px;
       border-bottom: 1px solid var(--line);
       background: var(--bg-2);
-      color: var(--ink-2);
+      color: var(--ink-line);
       font-size: 16px;
     }
 
     .sheet__close {
-      min-height: 40px;
-      padding: 0 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border: 1px solid var(--line-strong);
       border-radius: 0;
       background: transparent;
@@ -218,17 +307,17 @@
 
     .sheet__body {
       display: grid;
-      gap: 20px;
-      padding: 28px;
+      gap: 18px;
+      padding: 26px;
     }
 
     .d-title {
-      font: 600 28px/1.2 var(--font-display);
+      font: 600 26px/1.2 var(--font-display);
       letter-spacing: -0.02em;
     }
 
     .d-area {
-      color: var(--ink-2);
+      color: var(--ink-line);
       font-size: 16px;
     }
 
@@ -240,13 +329,13 @@
     }
 
     .d-facts div {
-      padding: 12px 12px 12px 0;
+      padding: 12px 14px 12px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .d-facts dt {
       margin-bottom: 4px;
-      color: var(--ink-2);
+      color: var(--ink-line);
       font-size: 16px;
     }
 
@@ -258,12 +347,12 @@
 
     .d-body {
       display: grid;
-      gap: 8px;
+      gap: 6px;
     }
 
     .d-body h4 {
-      margin-top: 10px;
-      color: var(--accent-text);
+      margin: 10px 0 0;
+      color: var(--accent);
       font-size: 16px;
       font-weight: 500;
     }
@@ -276,58 +365,12 @@
     }
 
     .d-body li {
-      color: var(--ink-2);
-      font-size: 16px;
-      line-height: 1.6;
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
     }
 
-    @media (max-width: 700px) {
-      .p2-title {
-        margin-top: 28px;
-      }
-      .p2-entry .state {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-      .p2-entry p,
-      .p2-entry .state dd {
-        font-size: 16.5px;
-      }
-      .p2-entry .state,
-      .p2-index em {
-        font-size: 16px;
-      }
-      .sheet__body {
-        padding: 20px 16px 24px;
-      }
-      .d-title {
-        font-size: 23px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .p2-entry,
-      .p2-entry h2 a,
-      .p2-index a,
-      .sheet__close {
-        transition: none;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.001ms !important;
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* The header is the shared chrome. These three rules only raise it to the
-       same type floor as the pages (name 16px, nav 16px, tag 16px) and drop the
-       monospace tag; every selector is a class that shared.css already defines,
-       so a later homepage change to those classes still styles this header. */
+    /* header and footer, page-local: normal ink at body size */
     .logo-name {
       font: 600 16px/1.2 var(--font-display);
     }
@@ -341,17 +384,115 @@
       font: 500 16px var(--font-sans);
     }
 
-    /* The shared footer line is set at 12px in a faded grey that falls below AA on
-       this surface. Normal ink at body size fixes it without touching shared assets. */
+    footer,
     footer > span,
-    footer > span #year {
-      color: var(--text);
+    footer > span #year,
+    .footer-links a {
+      color: var(--ink-body);
       font: 400 16px/1.5 var(--font-sans);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+
+    @media (max-width: 560px) {
+      /* labels share the row evenly; they may wrap, the row never crowds the toggle */
+      .nav-links {
+        display: flex;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 8px;
+      }
+      .nav-links a {
+        font-size: 16px;
+        white-space: nowrap;
+        padding: 2px 0;
+      }
+      header > div:last-child {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px !important;
+      }
+      .nav-links a[aria-current="page"]::after,
+      .nav-links a:hover::after {
+        bottom: -4px;
+      }
+    }
+
+    /* prose in normal ink; the accent marks links only, once each block is read */
+    .w-line a,
+    .w-lead p a {
+      color: var(--accent);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .w-line a:hover,
+    .w-lead p a:hover,
+    .w-next a:hover {
+      color: var(--text);
+    }
+
+    .w-artifact figcaption b,
+    .w-artifact .source {
+      color: var(--ink-body);
+    }
+
+    .w-artifact .source {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .w-wrap {
+        width: min(100% - 32px, 1080px);
+      }
+      .w-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+      .w-rail {
+        order: 2;
+      }
+      .w-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .w-row p,
+      .w-row .state {
+        grid-column: 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .w-title {
+        font-size: 30px;
+      }
+      .w-line,
+      .w-lead p {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="p2">
-  <div id="top" class="container">
+<body class="w-pg">
+  <div id="top" class="w-wrap">
     <header>
       <a href="/" class="logo-mark" style="text-decoration: none;">
         <div class="logo-badge" aria-hidden="true"><span>D</span></div>
@@ -376,84 +517,73 @@
 
     <main>
 
-      <h1 class="p2-title">Projects</h1>
-      <p class="p2-deck">Work in progress, shown as it is: what each build does, what can be checked today, and what is still unproven. None of it is finished, and none of it claims to be.</p>
+      <div class="w-grid">
+        <div class="w-main">
+          <h1 class="w-title">Projects</h1>
+          <p class="w-line">One tool I can show you end to end, then the rest of the work as it stands.</p>
 
-      <ul class="p2-index" aria-label="Builds on this page">
-        <li><a href="#wing3d">Wing3d<em>active</em></a></li>
-        <li><a href="#copperline">Copperline<em>active</em></a></li>
-        <li><a href="#code-sdr">Code-SDR<em>boarding</em></a></li>
-        <li><a href="#generative-design">Generative design<em>draft</em></a></li>
-        <li><a href="#estimation-study">Estimation study<em>draft</em></a></li>
-        <li><a href="#workbench">Workbench<em>design</em></a></li>
-      </ul>
+          <section class="w-lead" aria-labelledby="lead-h">
+            <h2 id="lead-h"><a href="#copperline" data-project="copperline">Copperline</a></h2>
+            <figure class="w-artifact">
+              <img src="/assets/images/workbench/copperline-workflow.svg" alt="The Copperline workflow: a Specctra DSN board is routed with seed 42 into a routed.ses file and a JSON report, then verify checks that route file independently and prints JSON tagged copperline/route-report/1." width="1000" height="520" />
+              <figcaption><b>Fig. 1</b> A command-line circuit-board router: board in, routed file out, checked by a separate verify step. Drawn from the command lines in the project's public README.
+                <span class="source">Source: copperline README. This is a diagram of the documented workflow, not a screenshot of a run.</span>
+              </figcaption>
+            </figure>
+            <p><b>My part:</b> the router, its JSON interface, and the verification and reporting around it.</p>
+            <p>Tested: reading and writing the standard board formats, the golden and determinism suites.</p>
+            <p>Limitation: on the project's curated set of 21 boards, run with a 180-second limit per board, 11 finish fully routed; none produce illegal copper.</p>
+          </section>
 
-      <div class="p2-entries">
-        <article id="wing3d" class="p2-entry" data-project-entry>
-          <h2><a href="#wing3d" data-project="wing3d">Wing3d: a faster wing-flow solver</a></h2>
-          <span class="where">Aerospace software · Python</span>
-          <p><span class="result">An engineering solver that aims to return answer-quality results several times faster than the established tool used as its reference</span>, and reports how uncertain each answer is rather than a single confident number.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>Target set, not yet demonstrable</b>: the reference baseline is coarse, so the comparison shows a gap rather than parity.</dd>
-            <dt>Unproven</dt><dd>The speed target, and how far the uncertainty band can be trusted.</dd>
-          </dl>
-        </article>
+          <section class="w-index" aria-labelledby="index-h">
+            <h2 id="index-h">Other work</h2>
+            <div class="w-row" id="wing3d">
+              <span class="date"></span>
+              <h3><a href="#wing3d" data-project="wing3d">Wing3d: a faster wing-flow solver</a></h3>
+              <p>Aims to return answer-quality results several times faster than its reference tool, with an uncertainty band instead of a single number.</p>
+              <span class="state">Active · results held privately</span>
+            </div>
+            <div class="w-row" id="code-sdr">
+              <span class="date"></span>
+              <h3><a href="#code-sdr" data-project="code-sdr">Code-SDR: an open radio platform</a></h3>
+              <p>Hardware and software for a flexible radio that processes signal on board, without a desktop computer in the loop.</p>
+              <span class="state">Board routing stage</span>
+            </div>
+            <div class="w-row" id="generative-design">
+              <span class="date"></span>
+              <h3><a href="#generative-design" data-project="generative-design">Generative design study</a></h3>
+              <p>Proposes candidate designs and checks them with a separate scoring step.</p>
+              <span class="state">Proof of concept</span>
+            </div>
+            <div class="w-row" id="estimation-study">
+              <span class="date"></span>
+              <h3><a href="#estimation-study" data-project="estimation-study">Estimation study</a></h3>
+              <p>Whether a trained model can stand in for a slow analysis during early screening.</p>
+              <span class="state">Draft paper</span>
+            </div>
+            <div class="w-row" id="workbench">
+              <span class="date"></span>
+              <h3><a href="#workbench" data-project="workbench">Engineering workbench</a></h3>
+              <p>A local-first workbench for design loops that touch several tools.</p>
+              <span class="state">In design</span>
+            </div>
+          </section>
+        </div>
 
-        <article id="copperline" class="p2-entry" data-project-entry>
-          <h2><a href="#copperline" data-project="copperline">Copperline: a headless circuit-board router</a></h2>
-          <span class="where">EDA tooling · C++ · command line</span>
-          <p><span class="result">A router that takes a JSON problem and returns a JSON solution</span>, so routing can run from scripts or a build pipeline instead of a GUI session. The route is verified in-process before a full design-rule check runs on the board.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>Working interface</b> with a verification path before the board check.</dd>
-            <dt>Unproven</dt><dd>No routed board has been published as a finished artifact.</dd>
-          </dl>
-        </article>
-
-        <article id="code-sdr" class="p2-entry" data-project-entry>
-          <h2><a href="#code-sdr" data-project="code-sdr">Code-SDR: an open radio platform</a></h2>
-          <span class="where">Radio hardware · embedded software</span>
-          <p><span class="result">Hardware and software for a flexible radio that keeps its signal processing on board</span>, on a chip built for speed rather than a general-purpose processor, so it can tune across a wide band without a desktop computer in the loop.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>Design and capture path in place</b>; the board is still being routed.</dd>
-            <dt>Unproven</dt><dd>Timing figures exist in design notes and are not quoted as measured.</dd>
-          </dl>
-        </article>
-
-        <article id="generative-design" class="p2-entry" data-project-entry>
-          <h2><a href="#generative-design" data-project="generative-design">Generative design study</a></h2>
-          <span class="where">Research · machine learning · Python</span>
-          <p><span class="result">A model that proposes candidate designs and a scoring step that checks them</span>, so a suggestion is only kept when it survives the project's own checks.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>Proof of concept</b>. The work describes itself that way, and it is not a validated design system.</dd>
-            <dt>Unproven</dt><dd>The committed run does not pass every one of its own validity checks.</dd>
-          </dl>
-        </article>
-
-        <article id="estimation-study" class="p2-entry" data-project-entry>
-          <h2><a href="#estimation-study" data-project="estimation-study">Estimation study: fast predictions from costly analysis</a></h2>
-          <span class="where">Research · machine learning · writing</span>
-          <p><span class="result">Whether a trained model can stand in for a slow analysis during early screening</span>, with the slower method kept for final confirmation rather than run on every candidate. Simple baselines are compared against larger models.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>A draft paper</b> with its comparison plan set out.</dd>
-            <dt>Unproven</dt><dd>Error and speed targets are targets, and no result figure is published.</dd>
-          </dl>
-        </article>
-
-        <article id="workbench" class="p2-entry" data-project-entry>
-          <h2><a href="#workbench" data-project="workbench">Engineering workbench</a></h2>
-          <span class="where">Software tooling · Python · local-first</span>
-          <p><span class="result">One workbench for design loops that touch several tools</span>, where modules exchange results as the loop runs and the work stays on the machine.</p>
-          <dl class="state">
-            <dt>Result</dt><dd><b>In design</b>: the shape of the loop is set.</dd>
-            <dt>Unproven</dt><dd>No worked result has been published.</dd>
-          </dl>
-        </article>
+        <aside class="w-rail" aria-label="Index">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#copperline" data-project="copperline">Copperline</a></li>
+            <li><a href="#wing3d" data-project="wing3d">Wing3d</a></li>
+            <li><a href="#code-sdr" data-project="code-sdr">Code-SDR</a></li>
+            <li><a href="#generative-design" data-project="generative-design">Generative design</a></li>
+            <li><a href="#estimation-study" data-project="estimation-study">Estimation study</a></li>
+            <li><a href="#workbench" data-project="workbench">Workbench</a></li>
+          </ul>
+        </aside>
       </div>
 
-      <p class="p2-shared">
-        Each build opens a short project sheet with the same status stated here. Contact is on the
-        <a href="/contact.html">contact page</a>; the rest of the work is on <a href="/education.html">education and experience</a>.
-      </p>
+      <p class="w-next">The record behind this is on <a href="/education.html">education</a>. Reach me from <a href="/contact.html">contact</a>.</p>
     </main>
 
     <footer>
@@ -468,65 +598,62 @@
 
   <dialog id="project-sheet" class="sheet" aria-labelledby="sheet-title">
     <div class="sheet__bar">
-      <span id="sheet-kicker">Project sheet</span>
+      <span id="sheet-kicker">Project</span>
       <button type="button" class="sheet__close" data-close-sheet aria-label="Close project sheet">Close</button>
     </div>
     <div class="sheet__body" id="sheet-body"></div>
   </dialog>
 
   <template id="sheet-data">
-    <article id="data-wing3d">
-      <h3 class="d-title">Wing3d: a faster wing-flow solver</h3>
-      <p class="d-area">Aerospace software · Python</p>
+    <article id="data-copperline">
+      <h3 class="d-title">Copperline: a headless circuit-board router</h3>
+      <p class="d-area">Author: Darsh Gupta · C++ · command line</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>Active research</dd></div>
-        <div><dt>Language</dt><dd>Python</dd></div>
-        <div><dt>Detail</dt><dd>Held privately</dd></div>
+        <div><dt>Documented state</dt><dd>v0.1.0, DSN in and SES out</dd></div>
+        <div><dt>Board material</dt><dd>Not published</dd></div>
       </dl>
       <div class="d-body">
-        <h4>What it is</h4>
+        <h4>What is public</h4>
         <ul>
-          <li>An engineering solver that aims to give answer-quality results several times faster than the established tool used as its reference.</li>
-          <li>Each answer is reported with an uncertainty band rather than as a single number.</li>
+          <li>A command-line router with a JSON interface, deterministic output for a given board, rules and seed, and a separate verify step.</li>
+          <li>The README lists what each step can and cannot read, rather than implying more.</li>
         </ul>
-        <h4>What is not proven</h4>
+        <h4>What is not published</h4>
         <ul>
-          <li>The speed target remains a target, not a measured result.</li>
-          <li>The reference baseline is coarse enough that the comparison is a gap, not parity.</li>
+          <li>Routing layouts and board images are held privately, so nothing here shows copper.</li>
         </ul>
       </div>
     </article>
-    <article id="data-copperline">
-      <h3 class="d-title">Copperline: a headless circuit-board router</h3>
-      <p class="d-area">EDA tooling · C++ · command line</p>
+    <article id="data-wing3d">
+      <h3 class="d-title">Wing3d: a faster wing-flow solver</h3>
+      <p class="d-area">Author: Darsh Gupta · Python</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>Active development</dd></div>
-        <div><dt>Language</dt><dd>C++</dd></div>
+        <div><dt>State</dt><dd>Target set, not demonstrated</dd></div>
+        <div><dt>Result</dt><dd>Held privately</dd></div>
       </dl>
       <div class="d-body">
         <h4>What it is</h4>
         <ul>
-          <li>An automated circuit-board router that takes a JSON problem and returns a JSON solution, with no GUI dependency.</li>
-          <li>Built so routing can run from continuous integration, scripts, or an agent loop.</li>
+          <li>A solver that aims to return answer-quality results several times faster than the established tool it is compared against.</li>
+          <li>Each answer is reported with an uncertainty band rather than a single number.</li>
         </ul>
         <h4>What is not proven</h4>
         <ul>
-          <li>No routed board has been published as a finished artifact yet.</li>
+          <li>The speed target, and how far the uncertainty band can be trusted.</li>
         </ul>
       </div>
     </article>
     <article id="data-code-sdr">
       <h3 class="d-title">Code-SDR: an open radio platform</h3>
-      <p class="d-area">Radio hardware · embedded software</p>
+      <p class="d-area">Author: Darsh Gupta · embedded software</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>Board routing stage</dd></div>
-        <div><dt>Detail</dt><dd>Held privately</dd></div>
+        <div><dt>State</dt><dd>Board routing stage</dd></div>
+        <div><dt>Board material</dt><dd>Held privately</dd></div>
       </dl>
       <div class="d-body">
         <h4>What it is</h4>
         <ul>
-          <li>Hardware and software for a flexible radio that runs its signal processing on a chip designed for speed rather than a general-purpose CPU.</li>
-          <li>Built to tune across a wide band in real time without a desktop computer in the loop.</li>
+          <li>Hardware and software for a flexible radio that keeps signal processing on a chip built for speed, so it can tune across a wide band without a desktop computer in the loop.</li>
         </ul>
         <h4>What is not proven</h4>
         <ul>
@@ -536,49 +663,43 @@
     </article>
     <article id="data-generative-design">
       <h3 class="d-title">Generative design study</h3>
-      <p class="d-area">Research · machine learning · Python</p>
+      <p class="d-area">Author: Darsh Gupta · Python · research</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>Research draft</dd></div>
-        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>State</dt><dd>Proof of concept</dd></div>
       </dl>
       <div class="d-body">
         <h4>What it is</h4>
         <ul>
-          <li>A generative model that proposes candidate designs, paired with an automated scoring step so results can be checked rather than assumed.</li>
-          <li>A written record of what each scored result does and does not show.</li>
+          <li>A model that proposes candidate designs and a separate scoring step that checks them.</li>
         </ul>
         <h4>What is not proven</h4>
         <ul>
-          <li>The repository describes itself as a proof of concept, not a validated design system.</li>
-          <li>The committed run does not pass all of the project's own validity checks.</li>
+          <li>It is not a validated design system, and the committed run does not pass all of its own checks.</li>
         </ul>
       </div>
     </article>
     <article id="data-estimation-study">
-      <h3 class="d-title">Estimation study: fast predictions from costly analysis</h3>
-      <p class="d-area">Research · machine learning · research writing</p>
+      <h3 class="d-title">Estimation study</h3>
+      <p class="d-area">Author: Darsh Gupta · research writing</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>Paper draft</dd></div>
-        <div><dt>Output</dt><dd>Research paper</dd></div>
+        <div><dt>State</dt><dd>Draft paper</dd></div>
       </dl>
       <div class="d-body">
         <h4>What it is</h4>
         <ul>
-          <li>Asks whether trained models can replace a slow, expensive analysis during early screening, keeping the slower method for final confirmation.</li>
-          <li>Compares simple baselines with larger models, and cares about whether the predictions are fast enough to be useful.</li>
+          <li>Asks whether a trained model can stand in for a slow analysis during early screening, with the slower method kept for final confirmation.</li>
         </ul>
         <h4>What is not proven</h4>
         <ul>
-          <li>The paper is a draft. Its targets are targets, and no result figure is published yet.</li>
+          <li>Its targets are targets, and no result figure is published.</li>
         </ul>
       </div>
     </article>
     <article id="data-workbench">
       <h3 class="d-title">Engineering workbench</h3>
-      <p class="d-area">Software tooling · Python</p>
+      <p class="d-area">Author: Darsh Gupta · Python</p>
       <dl class="d-facts">
-        <div><dt>Status</dt><dd>In design</dd></div>
-        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>State</dt><dd>In design</dd></div>
       </dl>
       <div class="d-body">
         <h4>What it is</h4>
@@ -587,7 +708,7 @@
         </ul>
         <h4>What is not proven</h4>
         <ul>
-          <li>No worked result has been published yet.</li>
+          <li>No worked result has been published.</li>
         </ul>
       </div>
     </article>
@@ -617,7 +738,7 @@
         });
         var title = body.querySelector('.d-title');
         if (title) title.id = 'sheet-title';
-        kicker.textContent = 'Project sheet';
+        kicker.textContent = 'Project';
         body.scrollTop = 0;
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else dialog.setAttribute('open', '');

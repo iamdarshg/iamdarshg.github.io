@@ -4,145 +4,373 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interests | Darsh Gupta</title>
-  <meta name="description" content="Gym, swimming, Model UN and games: the four things Darsh Gupta does outside aerospace work." />
+  <meta name="description" content="Gym, swimming, Model UN and games: four things Darsh Gupta does outside project work." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
-    /* ------------------------------------------------------------------
-       Interests, round 2. The four names are the index, in one row; each
-       one carries a short concrete observation in the same words as
-       before. Numbering and the unsupported framing lines are gone.
-       Measure is held near 62 characters for comfortable reading.
-       ------------------------------------------------------------------ */
-    .p2 {
-      --ink-2: var(--muted);
+
+    /* Engineer's workbench, page-local. A solid page, one reading column, a
+       narrow index rail, near-square boxes and hairlines only where a line groups
+       something. Colour comes from the shared theme tokens; state words use the
+       theme accent and the two AA-safe ink tokens below. */
+    :root {
+      --ink-body: #d5dae1;
+      --ink-line: #69737f;
     }
 
-    [data-color-scheme="light"] .p2 {
-      --ink-2: #3b4a5e;
-      --accent-text: #0369a1;
+    [data-color-scheme="light"] {
+      --ink-body: #2f3947;
+      --ink-line: #8b95a3;
     }
 
-    .p2-title {
-      margin: 36px 0 10px;
-      font: 600 clamp(40px, 6vw, 64px)/1 var(--font-display);
-      letter-spacing: -0.03em;
+    body.w-pg,
+    body.e-pg,
+    body.i-pg,
+    body.c-pg {
+      background: var(--bg);
     }
 
-    .p2-deck {
-      max-width: 60ch;
-      color: var(--ink-2);
-      font-size: 17px;
-      line-height: 1.6;
+    .w-wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 0 0 64px;
     }
 
-    .names {
+    body > .w-wrap > header,
+    .w-bar {
+      width: auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    .w-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 24px;
-      margin: 22px 0 0;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 2px solid var(--line-strong);
-      list-style: none;
-    }
-
-    .names a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
-    }
-
-    .names a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .interest {
-      padding: 26px 0 28px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 96px;
+      color: var(--ink-line);
+      font-size: 16px;
     }
 
-    .interest h2 {
-      font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--font-display);
-      letter-spacing: -0.02em;
-    }
-
-    .interest p {
-      max-width: 62ch;
-      margin-top: 10px;
-      color: var(--ink-2);
-      font-size: 17.5px;
-      line-height: 1.66;
-    }
-
-    .interest p strong {
+    .w-bar b {
       color: var(--text);
       font-weight: 500;
     }
 
-    .interest .note {
-      max-width: 62ch;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      color: var(--ink-2);
+    /* the two-column grid: one reading column, one quiet rail */
+    .w-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 0 56px;
+      align-items: start;
+    }
+
+    .w-main {
+      min-width: 0;
+    }
+
+    .w-rail {
+      padding-top: 4px;
+      color: var(--ink-line);
       font-size: 16px;
       line-height: 1.55;
     }
 
-    .interest .note b {
+    .w-rail h2 {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .w-rail ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .w-rail li {
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-rail li:first-child {
+      border-top: 0;
+    }
+
+    .w-rail a {
+      color: var(--ink-body);
+    }
+
+    .w-rail a:hover {
+      color: var(--accent);
+    }
+
+    .w-rail .is-empty {
+      color: var(--ink-line);
+    }
+
+    .w-title {
+      margin: 0 0 6px;
+      font: 600 clamp(30px, 4.4vw, 46px)/1.08 var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .w-line {
+      max-width: 60ch;
+      margin: 0;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .w-hair {
+      margin: 22px 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .w-lead {
+      margin: 22px 0 0;
+    }
+
+    .w-lead h2 {
+      margin: 0 0 8px;
+      font: 600 22px/1.25 var(--font-display);
+      letter-spacing: -0.015em;
+    }
+
+    .w-lead h2 a {
+      color: var(--text);
+    }
+
+    .w-lead p {
+      max-width: 64ch;
+      margin: 0 0 10px;
+      color: var(--ink-body);
+      font-size: 17px;
+      line-height: 1.62;
+    }
+
+    .w-lead .tag {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .w-lead .tag i {
+      color: var(--ink-body);
+      font-style: normal;
+    }
+
+    .w-artifact {
+      margin: 20px 0 0;
+      max-width: 760px;
+    }
+
+    .w-artifact img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line-strong);
+      background: #0d1117;
+    }
+
+    .w-artifact figcaption {
+      margin-top: 10px;
+      max-width: 72ch;
+      color: var(--ink-line);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .w-artifact figcaption b {
       color: var(--text);
       font-weight: 500;
     }
 
-    .p2-next {
-      margin-top: 32px;
-      color: var(--ink-2);
+    .w-index {
+      margin-top: 40px;
+    }
+
+    .w-index h2 {
+      margin: 0 0 4px;
+      font: 600 20px var(--font-display);
+    }
+
+    .w-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 2px 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .w-row:first-of-type {
+      border-top: 0;
+    }
+
+    .w-row .date {
+      color: var(--ink-line);
       font-size: 16px;
     }
 
-    .p2-next a {
-      border-bottom: 1px solid var(--line-strong);
+    .w-row h3 {
+      margin: 0;
+      font: 600 18px/1.3 var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .w-row h3 a {
       color: var(--text);
     }
 
-    @media (max-width: 700px) {
-      .p2-title {
-        margin-top: 28px;
-      }
-      .p2-deck,
-      .interest p {
-        font-size: 17px;
-      }
-      .names {
-        gap: 0 20px;
-      }
-      .interest .note,
-      .p2-next {
-        font-size: 16px;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.001ms !important;
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
+    .w-row p {
+      grid-column: 2;
+      margin: 2px 0 0;
+      max-width: 62ch;
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
     }
 
-    /* The header is the shared chrome. These three rules only raise it to the
-       same type floor as the pages (name 16px, nav 16px, tag 16px) and drop the
-       monospace tag; every selector is a class that shared.css already defines,
-       so a later homepage change to those classes still styles this header. */
+    .w-row .state {
+      grid-column: 2;
+      margin-top: 2px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .w-next {
+      margin-top: 32px;
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .w-next a {
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--accent);
+    }
+
+    /* the sheet, kept from the reviewed build, restyled to this page's language */
+    .sheet {
+      width: min(760px, calc(100% - 32px));
+      max-height: calc(100svh - 48px);
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: var(--bg-2);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    .sheet::backdrop {
+      background: rgba(3, 6, 12, 0.86);
+    }
+
+    .sheet__bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .sheet__close {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .sheet__close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sheet__body {
+      display: grid;
+      gap: 18px;
+      padding: 26px;
+    }
+
+    .d-title {
+      font: 600 26px/1.2 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .d-area {
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .d-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .d-facts div {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .d-facts dt {
+      margin-bottom: 4px;
+      color: var(--ink-line);
+      font-size: 16px;
+    }
+
+    .d-facts dd {
+      margin: 0;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .d-body {
+      display: grid;
+      gap: 6px;
+    }
+
+    .d-body h4 {
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .d-body ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .d-body li {
+      color: var(--ink-body);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    /* header and footer, page-local: normal ink at body size */
     .logo-name {
       font: 600 16px/1.2 var(--font-display);
     }
@@ -156,17 +384,115 @@
       font: 500 16px var(--font-sans);
     }
 
-    /* The shared footer line is set at 12px in a faded grey that falls below AA on
-       this surface. Normal ink at body size fixes it without touching shared assets. */
+    footer,
     footer > span,
-    footer > span #year {
-      color: var(--text);
+    footer > span #year,
+    .footer-links a {
+      color: var(--ink-body);
       font: 400 16px/1.5 var(--font-sans);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+
+    @media (max-width: 560px) {
+      /* labels share the row evenly; they may wrap, the row never crowds the toggle */
+      .nav-links {
+        display: flex;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 8px;
+      }
+      .nav-links a {
+        font-size: 16px;
+        white-space: nowrap;
+        padding: 2px 0;
+      }
+      header > div:last-child {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px !important;
+      }
+      .nav-links a[aria-current="page"]::after,
+      .nav-links a:hover::after {
+        bottom: -4px;
+      }
+    }
+
+    /* prose in normal ink; the accent marks links only, once each block is read */
+    .w-line a,
+    .w-lead p a {
+      color: var(--accent);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .w-line a:hover,
+    .w-lead p a:hover,
+    .w-next a:hover {
+      color: var(--text);
+    }
+
+    .w-artifact figcaption b,
+    .w-artifact .source {
+      color: var(--ink-body);
+    }
+
+    .w-artifact .source {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .w-wrap {
+        width: min(100% - 32px, 1080px);
+      }
+      .w-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+      .w-rail {
+        order: 2;
+      }
+      .w-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .w-row p,
+      .w-row .state {
+        grid-column: 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .w-title {
+        font-size: 30px;
+      }
+      .w-line,
+      .w-lead p {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="p2">
-  <div id="top" class="container">
+<body class="i-pg">
+  <div id="top" class="w-wrap">
     <header>
       <a href="/" class="logo-mark" style="text-decoration: none;">
         <div class="logo-badge" aria-hidden="true"><span>D</span></div>
@@ -190,44 +516,45 @@
     </header>
 
     <main>
+      <h1 class="w-title">Interests</h1>
+      <p class="w-line">Four things that are not aerospace, and the reason the other five days at a desk still work.</p>
 
-      <h1 class="p2-title">Interests</h1>
-      <p class="p2-deck">Four things that are not aerospace, and the reason the other five days at a desk still work.</p>
+      <div class="w-grid">
+        <div class="w-main">
+          <article id="gym" class="w-lead">
+            <h2>Gym</h2>
+            <p><strong>The only scoreboard I can't argue with.</strong> I started in the middle of a stretch where most of my day was a screen. Training is the opposite of that: physical, repetitive, and completely uninterested in my opinion.</p>
+            <p>A missed lift doesn't need a theory. It tells me what to work on next week. Then I go home and sleep properly, which turns out to be most of the programme.</p>
+          </article>
 
-      <ul class="names" aria-label="Interests on this page">
-        <li><a href="#gym">Gym</a></li>
-        <li><a href="#swimming">Swimming</a></li>
-        <li><a href="#muns">Model UN</a></li>
-        <li><a href="#gaming">Gaming</a></li>
-      </ul>
+          <article id="swimming" class="w-lead">
+            <h2>Swimming</h2>
+            <p><strong>An hour with no notifications.</strong> Swimming is the quietest part of my week: fixed distance, repeated stroke, nothing to check and no way to answer a message.</p>
+            <p>I usually come out with a better question than the one I went in with. Most days that's more useful than an answer.</p>
+          </article>
 
-      <article id="gym" class="interest">
-        <h2>Gym</h2>
-        <p><strong>The only scoreboard I can't argue with.</strong> I started in the middle of a stretch where most of my day was a screen. Training is the opposite of that: physical, repetitive, and completely uninterested in my opinion.</p>
-        <p>A missed lift doesn't need a theory. It tells me what to work on next week. Then I go home and sleep properly, which turns out to be most of the programme.</p>
-      </article>
+          <article id="muns" class="w-lead">
+            <h2>Model UN</h2>
+            <p><strong>Learning to make a case in plain language.</strong> Harvard MUN in 2023 and 2024, plus IIT Techfest MUN. The part that stuck wasn't winning the room. It was learning to turn a complicated position into something another person could actually respond to.</p>
+            <p>I use it every time I have to explain a design decision to someone who wasn't sitting in the file with me: what the tradeoff was, what the evidence is, and what I would change.</p>
+          </article>
 
-      <article id="swimming" class="interest">
-        <h2>Swimming</h2>
-        <p><strong>An hour with no notifications.</strong> Swimming is the quietest part of my week: fixed distance, repeated stroke, nothing to check and no way to answer a message.</p>
-        <p>I usually come out with a better question than the one I went in with. Most days that's more useful than an answer.</p>
-      </article>
+          <article id="gaming" class="w-lead">
+            <h2>Gaming</h2>
+            <p><strong>Where I learned to build systems.</strong> Minecraft was the first place I built something with no worksheet telling me the answer: gather materials, test the idea, break it, try again. The loop felt familiar long before I had a name for it.</p>
+            <p>The three I keep coming back to ask for different kinds of attention: <strong>Minecraft</strong> for planning a build, <strong>Trackmania</strong> for finding a faster line and grinding it until it holds, and <strong>Overwatch</strong> for making a call when the round is already going badly.</p>
+          </article>
+        </div>
 
-      <article id="muns" class="interest">
-        <h2>Model UN</h2>
-        <p><strong>Learning to make a case in plain language.</strong> Harvard MUN in 2023 and 2024, plus IIT Techfest MUN. The part that stuck wasn't winning the room. It was learning to turn a complicated position into something another person could actually respond to.</p>
-        <p>I use it every time I have to explain a design decision to someone who wasn't sitting in the CAD file with me: what the tradeoff was, what the evidence is, and what I would change.</p>
-        <p class="note"><b>Harvard MUN</b> 2023 · 2024 · <b>IIT Techfest MUN</b> delegate</p>
-      </article>
-
-      <article id="gaming" class="interest">
-        <h2>Gaming</h2>
-        <p><strong>Where I learned to build systems.</strong> Minecraft was the first place I built something with no worksheet telling me the answer: gather materials, test the idea, break it, try again. The loop felt familiar long before I had a name for it.</p>
-        <p>The three I keep coming back to ask for different kinds of attention: <strong>Minecraft</strong> for planning a build, <strong>Trackmania</strong> for finding a faster line and grinding it until it holds, and <strong>Overwatch</strong> for making a call when the round is already going badly.</p>
-        <p class="note"><b>Currently</b> Minecraft · Trackmania · Overwatch</p>
-      </article>
-
-      <p class="p2-next">The technical side is on the <a href="/projects.html">projects page</a>.</p>
+        <aside class="w-rail" aria-label="Jump to">
+          <h2>Jump to</h2>
+          <ul>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/education.html">Education</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </aside>
+      </div>
     </main>
 
     <footer>
