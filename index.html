@@ -658,6 +658,32 @@
 
     /* A long unbroken blurb must wrap rather than push the row wider than the
        page, which is what produced horizontal overflow at 768 and 390. */
+
+    /* ---- theme legibility, page-local -------------------------------------
+       Footer copy is 12px and sits on the page background, not the hero field.
+       At var(--faint) it measured 3.73 (dark desk) / 2.95 (light desk) — below
+       the 4.5 that small text needs. Scoped to this page's footer so the other
+       pages keep their own treatment.
+       ------------------------------------------------------------------- */
+    html[data-color-scheme="dark"] footer { --footer-ink: #7b8ba1; }
+    html[data-color-scheme="light"] footer { --footer-ink: #5b6b82; }
+    footer, footer span, footer .footer-links a { color: var(--footer-ink); }
+
+    /* The light-theme solid CTA hovered to --hero-bg on --accent (#f7fafd on
+       #0284c7 = 3.91, under AA for the label). A deeper accent keeps the family
+       and clears it: #0369a1 gives 5.66. Dark hover already measures 11.06. */
+    html[data-color-scheme="light"] .cta--solid:hover,
+    html[data-color-scheme="light"] .reviewer-cta .cta--solid:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+    }
+
+    /* Focus must stay visible on every interactive element in both schemes,
+       including the solid button whose background changes on hover. */
+    .cta:focus-visible, .cta--solid:focus-visible, .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
     .work-row > * { min-width: 0; }
     .work-row span { overflow-wrap: anywhere; }
   </style>
