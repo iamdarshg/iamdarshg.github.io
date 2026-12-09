@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-labelledby="og-title og-desc" class="cu-board" data-traces="9">
+  <title id="og-title">Copperline copper growing on the public synthetic two-layer fixture obstacle_detour</title>
+  <desc id="og-desc">A 20 by 20 mm two-layer board with one keepout, two nets of two pads each, and nine copper traces from the committed router output for seed 42. Traces appear in the order drawn, pads first.</desc>
+  <rect x="0" y="0" width="1000" height="1000" fill="#0b1016"/>
+  <rect x="40" y="40" width="920" height="920" fill="#111a24" stroke="#2b3947" stroke-width="2"/>
+  <path d="M40.0 40V960 M132.0 40V960 M224.0 40V960 M316.0 40V960 M408.0 40V960 M500.0 40V960 M592.0 40V960 M684.0 40V960 M776.0 40V960 M868.0 40V960 M960.0 40V960 M40 960.0H960 M40 868.0H960 M40 776.0H960 M40 684.0H960 M40 592.0H960 M40 500.0H960 M40 408.0H960 M40 316.0H960 M40 224.0H960 M40 132.0H960 M40 40.0H960" stroke="#1b2733" stroke-width="1" fill="none"/>
+  <rect x="454.0" y="270.0" width="92.0" height="690.0" fill="#1a2530" stroke="#3b4a5a" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect class="cu-pad" x="120.5" y="488.5" width="23.0" height="23.0" fill="#d8dee6" rx="2"/>
+  <rect class="cu-pad" x="856.5" y="488.5" width="23.0" height="23.0" fill="#d8dee6" rx="2"/>
+  <rect class="cu-pad" x="120.5" y="718.5" width="23.0" height="23.0" fill="#d8dee6" rx="2"/>
+  <rect class="cu-pad" x="856.5" y="718.5" width="23.0" height="23.0" fill="#d8dee6" rx="2"/>
+  <path class="cu-trace" data-order="0" data-net="0" d="M132.0 500.0L443.65 259.65" fill="none" stroke="#e3a72f" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="1" data-net="0" d="M443.65 259.65L556.35 259.65" fill="none" stroke="#e3a72f" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="2" data-net="0" d="M556.35 259.65L868.0 500.0" fill="none" stroke="#e3a72f" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="3" data-net="1" d="M132.0 730.0L99.8 532.2" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="4" data-net="1" d="M99.8 532.2L110.15 478.15" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="5" data-net="1" d="M110.15 478.15L433.3 245.85" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="6" data-net="1" d="M433.3 245.85L881.8 245.85" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="7" data-net="1" d="M881.8 245.85L892.15 524.15" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+  <path class="cu-trace" data-order="8" data-net="1" d="M892.15 524.15L868.0 730.0" fill="none" stroke="#d9d2c3" stroke-width="6.9" stroke-linecap="round" pathLength="1"/>
+</svg>

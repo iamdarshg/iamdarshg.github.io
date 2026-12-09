@@ -173,21 +173,64 @@
       max-width: 760px;
     }
 
-    .w-artifact .w-zoom {
-      display: block;
-      width: 100%;
+    .cu-figure {
+      max-width: 760px;
     }
 
-    .w-artifact img {
+    .cu-labels {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      margin-bottom: 10px;
+      color: var(--ink-body);
+      font-size: 16px;
+    }
+
+    .cu-key {
+      display: inline-block;
+      width: 22px;
+      height: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+      border-radius: 3px;
+    }
+
+    .cu-key--sig {
+      background: #e3a72f;
+    }
+
+    .cu-key--gnd {
+      background: #d9d2c3;
+    }
+
+    .cu-meta {
+      color: var(--ink-body);
+    }
+
+    .cu-replay {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cu-replay:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cu-object {
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 1 / 1;
       border: 1px solid var(--line-strong);
-      background: #f6f8fa;
-    }
-
-    .w-artifact .w-zoom:hover img {
-      border-color: var(--accent);
+      background: #0b1016;
     }
 
     .w-artifact figcaption {
@@ -199,9 +242,6 @@
     }
 
     @media (max-width: 560px) {
-      .w-artifact img {
-        cursor: zoom-in;
-      }
       .w-artifact figcaption {
         font-size: 16.5px;
         line-height: 1.62;
@@ -543,10 +583,17 @@
 
           <section class="w-lead" aria-labelledby="lead-h">
             <h2 id="lead-h"><a href="#lead-h" data-project="copperline">Copperline</a></h2>
-            <figure class="w-artifact">
-              <a class="w-zoom" href="/assets/images/workbench/copperline-corpus-table.png"><img src="/assets/images/workbench/copperline-corpus-table.png" alt="Copperline corpus outcome table: synthetic 12 of 15 boards complete and legal, curated real boards in a 180 s run 11 of 21, wide sweep 1 of 118; no illegal copper on any curated board" width="1504" height="300" loading="lazy" /></a>
-              <figcaption><b>Fig. 1</b> 11 of 21 curated boards routed completely within the 180 s per-board cap. None had illegal copper.
-                <span class="source">Source: <a href="https://github.com/iamdarshg/copperline/blob/2b854a3d7e8e8f1a2f11771da6d59333610bd8e0/README.md#corpus-results">Copperline README, corpus results, commit 2b854a3</a></span>
+            <figure class="w-artifact cu-figure" data-replay>
+              <div class="cu-labels" aria-hidden="false">
+                <span><i class="cu-key cu-key--sig"></i>SIG1</span>
+                <span><i class="cu-key cu-key--gnd"></i>GND</span>
+                <span class="cu-meta">20 mm board · seed 42</span>
+                <button type="button" class="cu-replay" data-replay-button hidden>Replay</button>
+              </div>
+              <object type="image/svg+xml" data="/assets/images/workbench/copperline-obstacle-detour.svg" class="cu-object" aria-label="A 20 by 20 mm two-layer board with one dashed keepout, four pads and nine copper traces from the committed Copperline output, drawn one after another from each source pad around the keepout to the far pad"></object>
+              <figcaption><b>Fig. 1</b> Copper growing around a wall on the public synthetic fixture <code>obstacle_detour</code>, seed 42: 9 traces, 2 nets, all 4 pads connected.
+                <span class="source">A replay of the committed route output, not the router's execution order. Checked with <code>router verify</code>: connected, legal, no violations.
+                  <a href="https://github.com/iamdarshg/copperline/blob/2b854a3d7e8e8f1a2f11771da6d59333610bd8e0/fixtures/obstacle_detour.json">Fixture input at commit 2b854a3</a>.</span>
               </figcaption>
             </figure>
             <p><b>My part:</b> the router, its JSON interface, and the verification and reporting around it.</p>
@@ -733,7 +780,44 @@
     </article>
   </template>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+
+  <script>
+    /* Copper growth: a replay of the committed route output, kept short. Each trace
+       is a real-length path that reveals along its own route from the source pad.
+       No JS, or reduced motion, leaves the board drawn complete. */
+    (function () {
+      var fig = document.querySelector("[data-replay]");
+      if (!fig) return;
+      var obj = fig.querySelector(".cu-object");
+      var button = fig.querySelector("[data-replay-button]");
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var traces, step = 320;
+      function finish() { traces.forEach(function (t) { t.style.strokeDashoffset = "0"; t.style.strokeDasharray = "none"; }); }
+      function play() {
+        traces.forEach(function (t) { t.style.transition = "none"; t.style.strokeDasharray = "1 1"; t.style.strokeDashoffset = "1"; });
+        void obj.getBoundingClientRect();
+        traces.forEach(function (t, i) {
+          t.style.transition = "stroke-dashoffset 480ms linear " + (i * step) + "ms";
+          t.style.strokeDashoffset = "0";
+        });
+        setTimeout(finish, traces.length * step + 600);
+      }
+      obj.addEventListener("load", function () {
+        var d = obj.contentDocument;
+        if (!d) return;
+        traces = Array.prototype.slice.call(d.querySelectorAll(".cu-trace"));
+        if (reduce) { finish(); return; }
+        if (button) { button.hidden = false; button.addEventListener("click", play); }
+        if (fig.getBoundingClientRect().top < innerHeight * 0.9) { play(); }
+        else if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); play(); } });
+          }, { threshold: 0.35 });
+          io.observe(fig);
+        } else { play(); }
+      });
+    })();
+  </script>
   <script src="/assets/js/app.js" defer></script>
   <script>
     (function () {
