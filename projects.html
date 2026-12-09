@@ -4,695 +4,556 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Darsh Gupta</title>
-  <meta name="description" content="Technical portfolio featuring aerospace systems, RF engineering, embedded control, and computational research." />
+  <meta name="description" content="Build log for Darsh Gupta: aerospace, RF, embedded, and simulation projects with status, evidence, and what still needs proving." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
-    .projects-hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(400px, 0.98fr);
-      gap: 44px;
-      align-items: stretch;
-      margin-bottom: 56px;
-      min-height: calc(100vh - 140px);
+    /* ------------------------------------------------------------------
+       Route-local styles only. A build log, set as a printed record: a
+       dated contents list, then entries where the evidence sits beside the
+       claim. Square edges, one accent on structure only. No cards, no chips,
+       no status dots, no dashed placeholders. 4px rhythm throughout.
+       ------------------------------------------------------------------ */
+    .projects-page {
+      --ink-2: #a8b7c9;
     }
 
-    .projects-hero-copy {
-      display: grid;
-      align-content: center;
-      gap: 20px;
+    [data-color-scheme="light"] .projects-page {
+      --ink-2: #3b4a5e;
+      --accent-text: #0369a1;
     }
 
-    .projects-hero-copy h1 {
-      max-width: 720px;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
+    [data-color-scheme="light"] .projects-page .status b,
+    [data-color-scheme="light"] .projects-page .d-body h4 {
+      color: var(--accent-text);
     }
 
-    .projects-hero-copy h1 em {
-      font-style: italic;
+    .page-head {
+      padding: 0 0 32px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .page-head h1 {
+      margin: 20px 0 24px;
+      max-width: 20ch;
+      font: 400 clamp(40px, 5.8vw, 78px)/1.0 var(--font-editorial);
+      letter-spacing: -0.035em;
+    }
+
+    .page-head h1 em {
+      font-style: normal;
       color: var(--accent);
     }
 
-    .projects-hero-copy p {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.7;
+    .lede {
+      max-width: 62ch;
+      color: var(--ink-2);
+      font-size: 17.5px;
+      line-height: 1.65;
     }
 
-    .hero-chips {
+    /* contents list: one row per entry, the way a printed record indexes itself */
+    .contents {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 40px;
+      margin: 24px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .contents li {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contents a {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 0;
+      color: var(--text);
+      font-size: 15.5px;
+    }
+
+    .contents a span {
+      color: var(--ink-2);
+      font: 500 14px var(--font-mono);
+    }
+
+    .contents em {
+      margin-left: auto;
+      color: var(--ink-2);
+      font: 400 13.5px var(--font-sans);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    /* ---------- sections ---------- */
+    .block {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line-strong);
+      scroll-margin-top: 96px;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+    }
+
+    .block-head h2 {
+      font: 600 26px var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .block-head span {
+      color: var(--ink-2);
+      font: 500 13px var(--font-mono);
+    }
+
+    /* ---------- entries ---------- */
+    .entry {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) minmax(280px, 0.72fr);
+      gap: clamp(20px, 3.6vw, 56px);
+      padding: 28px 0 32px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .entry__no {
+      color: var(--ink-2);
+      font: 500 14px var(--font-mono);
+      padding-top: 4px;
+    }
+
+    .entry__body h3 {
+      font: 600 clamp(22px, 2.3vw, 27px)/1.2 var(--font-display);
+      letter-spacing: -0.022em;
+    }
+
+    .entry__body .kind {
+      display: block;
+      margin-top: 10px;
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .entry__body .lead {
+      max-width: 62ch;
+      margin-top: 16px;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.68;
+    }
+
+    .entry__body .lead strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 0;
+      margin: 22px 0 0;
+      max-width: 62ch;
+      border-top: 1px solid var(--line);
+    }
+
+    .facts dt,
+    .facts dd {
+      margin: 0;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .facts dt {
+      color: var(--ink-2);
+      padding-right: 12px;
+    }
+
+    .facts dd {
+      color: var(--text);
+    }
+
+    .status {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      max-width: 62ch;
+    }
+
+    .status b {
+      color: var(--accent);
+      font: 500 14px var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .status span {
+      color: var(--ink-2);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .entry__links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 0 28px;
+      margin-top: 18px;
     }
 
-    .hero-chip {
+    .text-link {
       display: inline-flex;
       align-items: center;
-      min-height: 30px;
-      padding: 0 13px;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: var(--surface-soft);
+      gap: 8px;
+      min-height: 40px;
+      border-bottom: 1px solid var(--line-strong);
       color: var(--text);
-      font: 500 11px var(--font-mono);
-      transition: border-color 180ms ease, color 180ms ease;
+      font-size: 15.5px;
     }
 
-    .hero-chip:hover {
+    .text-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .repo-row > button:hover {
+      color: var(--accent);
+    }
+
+    button.text-link {
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: none;
+      color: var(--text);
+      font: 400 15.5px var(--font-sans);
+      cursor: pointer;
+    }
+
+    button.text-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* evidence column: the figure, or a stated absence */
+    .evidence {
+      align-self: start;
+    }
+
+    .evidence figure {
+      margin: 0;
+      border: 1px solid var(--line-strong);
+      background: #07101b;
+    }
+
+    .evidence img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .evidence figcaption {
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .none {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .none b {
+      display: block;
+      color: var(--text);
+      font: 500 15px var(--font-display);
+    }
+
+    .none span {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .aside-note {
+      margin-top: 14px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .aside-note a {
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    /* ---------- repository index ---------- */
+    .repo-intro {
+      max-width: 62ch;
+      margin-bottom: 20px;
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .repo-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .repo-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) auto;
+      gap: 8px 28px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .repo-row > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--text);
+      font: 600 16px var(--font-display);
+      overflow-wrap: anywhere;
+    }
+
+    .repo-row > a:hover {
+      color: var(--accent);
+    }
+
+    .repo-row__desc {
+      color: var(--ink-2);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .repo-row__meta {
+      display: flex;
+      gap: 18px;
+      color: var(--ink-2);
+      font: 500 14px var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .repo-source {
+      margin-top: 16px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ---------- project sheet ---------- */
+    .sheet {
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 0;
+      width: min(840px, calc(100% - 32px));
+      max-height: calc(100svh - 48px);
+      background: var(--bg-2);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    .sheet::backdrop {
+      background: rgba(3, 6, 12, 0.86);
+    }
+
+    .sheet__bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink-2);
+      font: 500 14px var(--font-mono);
+    }
+
+    .sheet__close {
+      min-width: 40px;
+      min-height: 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font: 500 15px var(--font-mono);
+      cursor: pointer;
+    }
+
+    .sheet__close:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    .hero-stats {
+    .sheet__body {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 8px;
+      gap: 24px;
+      padding: 28px;
     }
 
-    .hero-stat {
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
+    .sheet__body .d-area {
+      color: var(--ink-2);
+      font-size: 16px;
     }
 
-    .hero-stat strong {
-      display: block;
-      font: 600 20px var(--font-mono);
-      color: var(--text);
-      margin-bottom: 2px;
+    .d-title {
+      font: 600 30px/1.2 var(--font-display);
+      letter-spacing: -0.02em;
     }
 
-    .hero-stat span {
-      color: var(--muted);
-      font: 500 10.5px var(--font-mono);
-    }
-
-    .projects-hero-visual {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      grid-template-rows:minmax(280px,2fr) minmax(140px,1fr);
-      gap:14px;
-      min-height:440px;
-    }
-
-    .hero-panel {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-panel--full img {
-      object-fit:contain;
-      padding:26px;
-      background:#07101b;
-      filter:saturate(1.08) contrast(1.06);
-    }
-
-    .hero-panel:not(.hero-panel--full) img {
-      object-fit:contain;
-      padding:14px;
-      background:#07101b;
-    }
-
-    .hero-panel--full::after { background:linear-gradient(180deg,transparent 58%,rgba(5,8,15,.92)); }
-
-    .hero-panel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 42%, rgba(5, 8, 15, 0.84));
-      pointer-events: none;
-    }
-
-    .hero-panel figcaption {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
-      z-index: 1;
+    .d-facts {
       display: grid;
-      gap: 4px;
-    }
-
-    .hero-panel figcaption strong {
-      font: 600 15px var(--font-display);
-    }
-
-    .hero-panel figcaption span {
-      color: var(--muted);
-      font: 500 11px/1.5 var(--font-mono);
-    }
-
-    .hero-panel--full { grid-column:1 / 3; grid-row:1; }
-    .projects-journal-link { display:inline-flex; align-items:center; gap:12px; width:max-content; padding-bottom:7px; border-bottom:1px solid var(--line-strong); color:var(--text); font:500 12px var(--font-mono); }
-    .projects-journal-link span { color:var(--accent); }
-    #featured-projects { scroll-margin-top:90px; }
-
-    .section-divider {
-      height: 1px;
-      background: var(--line);
-      margin: 56px 0;
-    }
-
-    /* ---------- scroll-driven project film ---------- */
-    .project-film { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.75fr); gap:clamp(24px,5vw,70px); min-height:230vh; margin:80px calc(50% - 50vw) 0; padding:0 max(20px,calc((100vw - 1200px)/2)); background:linear-gradient(180deg,transparent,rgba(42,212,255,.04),transparent); }
-    .film-sticky { position:sticky; top:12vh; height:76vh; align-self:start; display:grid; place-items:center; }
-    .film-visual { position:absolute; width:min(100%,650px); height:72%; overflow:hidden; border:1px solid var(--line-strong); border-radius:var(--radius-lg); box-shadow:var(--shadow); background:var(--surface); will-change:transform,opacity,clip-path; }
-    .film-visual img { width:100%;height:100%;object-fit:cover;display:block; }
-    .film-visual::after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(3,8,15,.85)); }
-    .film-visual span { position:absolute;z-index:1;left:20px;bottom:18px;color:var(--accent);font:600 10px var(--font-mono);letter-spacing:.12em; }
-    .film-visual--one { transform:rotate(-4deg) scale(.82); }
-    .film-visual--two { transform:rotate(3deg) scale(.76); opacity:.7; }
-    .film-visual--three { transform:rotate(-1deg) scale(.7); opacity:.45; }
-    .film-copy { padding-top:16vh;padding-bottom:40vh; }
-    .film-step { min-height:62vh;display:grid;align-content:center;opacity:.25;transition:opacity .3s ease; }
-    .film-step small { color:var(--accent);font:600 10px var(--font-mono);letter-spacing:.15em; }
-    .film-step h2 { font-size:clamp(42px,6vw,78px);letter-spacing:-.055em;margin:12px 0; }
-    .film-step p { max-width:350px;color:var(--muted);font-size:15px;line-height:1.7; }
-    /* Project film motion is driven once by assets/js/app.js. */
-    @keyframes film-one { from{transform:rotate(-10deg) scale(.55);opacity:.2;clip-path:inset(20% 15% round 16px)} to{transform:rotate(-4deg) scale(1);opacity:1;clip-path:inset(0 round 16px)} }
-    @keyframes film-two { from{transform:translate(15%,12%) rotate(12deg) scale(.5);opacity:0} to{transform:translate(0) rotate(3deg) scale(.92);opacity:.78} }
-    @keyframes film-three { from{transform:translate(-15%,18%) rotate(-14deg) scale(.4);opacity:0} to{transform:translate(0) rotate(-1deg) scale(.84);opacity:.62} }
-    @keyframes film-focus { from{opacity:.2;transform:translateY(35px)} 45%,70%{opacity:1;transform:none} to{opacity:.25;transform:translateY(-20px)} }
-
-    /* featured */
-    .projects-grid {
-      display: grid;
-      gap: 20px;
-      margin-top: 20px;
-    }
-
-    .featured-grid {
-      grid-template-columns: repeat(1, 1fr);
-    }
-
-    .all-projects-grid {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-    }
-
-    .project-art-placeholder { min-height:220px; display:grid; align-content:space-between; padding:24px; border-right:1px solid var(--line); background:linear-gradient(145deg,#101d2b,#070c14 70%); }
-    .project-art-placeholder strong { color:var(--accent); font:600 12px var(--font-mono); letter-spacing:.12em; }
-    .project-art-placeholder span { max-width:22ch; color:var(--muted); font:500 12px/1.6 var(--font-mono); }
-    .featured-card:has(.project-art-placeholder) { cursor:default; }
-    .featured-card:has(.project-art-placeholder):hover { transform:none; box-shadow:none; }
-    .featured-card:has(.project-art-placeholder) .project-content { cursor:auto; }
-
-    .project-card {
-      display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
-    }
-
-    .project-card:hover {
-      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
-    .project-image {
-      min-height: 100%;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-right: 1px solid var(--line);
-    }
-
-    .project-content {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 22px;
-    }
-
-    .project-header h3 {
-      font: 600 19px var(--font-display);
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .project-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.6);
-      color: var(--accent);
-      font: 500 10.5px var(--font-mono);
-    }
-
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      color: var(--faint);
-      font: 500 11px var(--font-mono);
-    }
-
-    .project-description {
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-
-    .project-highlights ul {
-      display: grid;
-      gap: 5px;
       margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.6;
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: auto;
-      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
 
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .project-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-      font: 600 12px var(--font-mono);
-    }
-
-    .project-links a:hover {
-      color: var(--accent);
-    }
-
-    .project-links .hint {
-      color: var(--faint);
-      font: 500 11px var(--font-mono);
-    }
-
-    /* repo cards */
-    .repo-card {
-      display: grid;
-      grid-template-rows: 170px 1fr;
-      cursor: pointer;
-    }
-
-    .repo-card-media {
-      position: relative;
-      overflow: hidden;
+    .d-facts div {
+      padding: 12px 12px 12px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .repo-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .d-facts dt {
+      margin-bottom: 4px;
+      color: var(--ink-2);
+      font: 500 13.5px var(--font-mono);
     }
 
-    .repo-card-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(5, 8, 15, 0.86));
-      pointer-events: none;
-    }
-
-    .repo-card-media figcaption {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .repo-card-media strong {
-      color: var(--text);
-      font: 600 14px var(--font-display);
-    }
-
-    .repo-card-media span {
-      color: var(--muted);
-      font: 500 10px var(--font-mono);
-    }
-
-    .repo-card-media--empty { display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 0%,rgba(42,212,255,.09),transparent 62%),#080e17; }
-    .repo-art-note { display:grid; gap:6px; text-align:center; padding:18px 22px; max-width:100%; }
-    .repo-art-note span { color:var(--accent); font:600 9px var(--font-mono); letter-spacing:.16em; }
-    .repo-art-note strong { color:var(--text); font:600 17px/1.15 var(--font-display); overflow-wrap:anywhere; }
-    .repo-art-note small { color:var(--faint); font:500 10px/1.5 var(--font-mono); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .repo-card-media--empty figcaption { left:auto; right:14px; }
-    .compact-content {
-      min-width:0;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .compact-header h4 {
-      font: 600 16px var(--font-display);
-      letter-spacing: -0.01em;
-    }
-
-    .compact-description {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.6;
-    }
-
-    .readme-preview {
-      display: grid;
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
-    }
-
-    .readme-kicker {
-      color: var(--accent);
-      font: 600 9.5px var(--font-mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .readme-summary {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .readme-points {
-      display: grid;
-      gap: 5px;
+    .d-facts dd {
       margin: 0;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.55;
-    }
-
-    .lang-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
-    /* modal */
-    .detail-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 1000;
-      display: none;
-      overflow-y: auto;
-      padding: 40px 20px;
-      background: rgba(3, 6, 12, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .detail-modal.active {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .detail-content {
-      position: relative;
-      width: 100%;
-      max-width: 880px;
-      padding: 34px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      background: var(--surface-strong);
-      box-shadow: var(--shadow);
-    }
-
-    .detail-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-
-    .detail-close:hover {
       color: var(--text);
-      border-color: var(--line-strong);
+      font-size: 15.5px;
     }
 
-    .detail-header {
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+    .d-body {
+      display: grid;
+      gap: 8px;
     }
 
-    .detail-header h2 {
-      font: 600 26px var(--font-display);
-      letter-spacing: -0.02em;
-      margin: 0 0 10px 0;
+    .d-body h4 {
+      margin-top: 12px;
+      color: var(--accent);
+      font: 500 14px var(--font-mono);
     }
 
-    .detail-section {
-      margin-bottom: 24px;
-    }
-
-    .detail-section h3 {
-      font: 600 16px var(--font-display);
-      letter-spacing: 0;
-      margin: 0 0 12px 0;
-    }
-
-    .detail-section p,
-    .detail-section ul {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .detail-section ul {
-      margin: 8px 0;
+    .d-body ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
       padding-left: 20px;
     }
 
-    .detail-section li {
-      margin-bottom: 6px;
+    .d-body li {
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.62;
     }
 
-    .detail-section li strong {
-      color: var(--text);
+    .sheet .text-link {
+      width: max-content;
     }
 
-    .readme-content {
-      display: grid;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
+    /* ---------- responsive ---------- */
+    @media (max-width: 1080px) {
+      .entry {
+        grid-template-columns: 56px minmax(0, 1fr);
+      }
+      .evidence {
+        grid-column: 2;
+        max-width: 560px;
+      }
+      .contents {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .readme-content h1,
-    .readme-content h2,
-    .readme-content h3 {
-      margin: 6px 0 0;
-      color: var(--text);
-      font: 600 18px var(--font-display);
-    }
-
-    .readme-content p {
-      margin: 0;
-    }
-
-    .readme-content ul,
-    .readme-content ol {
-      display: grid;
-      gap: 6px;
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .readme-content code {
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--surface-soft);
-      font: 500 11px var(--font-mono);
-      color: var(--accent);
-    }
-
-    .readme-content pre {
-      overflow-x: auto;
-      margin: 0;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(2, 6, 14, 0.6);
-    }
-
-    .readme-content pre code {
-      background: none;
-      color: var(--text);
-    }
-
-    .readme-content a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .stat-item {
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
-    }
-
-    .stat-label {
-      margin-bottom: 4px;
-      color: var(--faint);
-      font: 600 10px var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .stat-value {
-      color: var(--text);
-      font: 600 18px var(--font-mono);
-      letter-spacing: -0.01em;
-    }
-
-    @media (max-width: 1024px) {
-      .projects-hero {
+    @media (max-width: 760px) {
+      .entry {
         grid-template-columns: 1fr;
-        min-height: auto;
+        gap: 16px;
+        padding: 28px 0 32px;
       }
-
-      .projects-hero-visual {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-        min-height: 320px;
+      .entry__no {
+        padding-top: 0;
       }
-
-      .hero-panel--full {
-        grid-row: auto;
-        grid-column: 1 / -1;
+      .evidence {
+        grid-column: auto;
+        max-width: none;
       }
-
-      .featured-card,
-      .repo-card {
-        grid-template-columns:minmax(0,1fr);
-        min-width:0;
+      .page-head h1 {
+        font-size: clamp(36px, 10.6vw, 48px);
       }
-
-      .project-content,
-      .compact-content,
-      .readme-preview { min-width:0; overflow-wrap:anywhere; }
-      .repo-card-media { min-width:0; }
-      .project-film { grid-template-columns:minmax(0,1fr); }
-      .film-sticky { width:100%; min-width:0; overflow:hidden; }
-      .film-visual { width:min(100%,650px); max-width:100%; }
-
-      .project-film { grid-template-columns:1fr; min-height:auto; margin-left:-14px; margin-right:-14px; padding:0 14px; gap:0; }
-      .film-sticky { position:relative;top:auto;height:62vh;min-height:430px; }
-      .film-copy { padding:0 0 10vh; }
-      .film-step { min-height:44vh; }
-
-      .project-image {
-        height: 220px;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .all-projects-grid {
+      .contents {
         grid-template-columns: 1fr;
       }
-
-      .detail-content {
-        padding: 24px;
+      .contents em {
+        display: none;
+      }
+      .repo-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .facts {
+        grid-template-columns: 1fr;
+      }
+      .facts dt {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .facts dd {
+        padding-top: 2px;
+      }
+      .block {
+        margin-top: 56px;
+      }
+      .sheet__body {
+        padding: 20px 16px 24px;
+      }
+      .d-title {
+        font-size: 24px;
       }
     }
 
-    @media (max-width: 640px) {
-      .projects-hero-copy h1 {
-        font-size: 32px;
-      }
+    [data-color-scheme="light"] .projects-page .block-head h2 span {
+      color: var(--accent-text);
+    }
 
-      .hero-stats {
-        grid-template-columns: 1fr;
-      }
+    /* footer links are 12px prose: the ink-tuned accent is too light on paper */
+    [data-color-scheme="light"] footer a,
+    [data-color-scheme="light"] footer .footer-links a:hover {
+      color: var(--ink-2);
+    }
 
-      .projects-hero-visual {
-        grid-template-columns: 1fr;
-      }
-
-      .detail-content {
-        padding: 20px;
-      }
+    [data-color-scheme="light"] footer a:hover {
+      color: var(--accent-text);
     }
   </style>
 </head>
-<body>
+<body class="projects-page">
   <div id="top" class="container">
     <header>
       <a href="/" class="logo-mark" style="text-decoration: none;">
@@ -717,309 +578,240 @@
     </header>
 
     <main>
-      <section class="projects-hero">
-        <div class="projects-hero-copy">
-          <div class="section-title" style="margin-bottom:4px;">
-            <span class="badge-num">00</span>
-            <span>Build Log</span>
-          </div>
-          <h1>Designs, tests, revisions.</h1>
-          <p>
-            Project notes, engineering drawings, and the checks behind the finished view. This page is a record of what was made and what still needs proving.
-          </p>
-          <div class="hero-chips" aria-label="Project themes">
-            <span class="hero-chip">Aerospace systems</span>
-            <span class="hero-chip">RF + SDR</span>
-            <span class="hero-chip">Embedded control</span>
-            <span class="hero-chip">CFD + ML</span>
-            <span class="hero-chip">Electromagnetic sim</span>
-          </div>
-          <a class="projects-journal-link" href="#featured-projects">Browse the build log <span aria-hidden="true">↓</span></a>
+      <div class="page-head">
+        <h1>Six builds, stated at <em>their real status</em>.</h1>
+        <p class="lede">
+          Each entry says what the project is, what can be checked today, and what still has to be proven.
+          Where a figure exists it is shown beside the claim and captioned with where it came from. Where it does not, the entry says so.
+        </p>
+        <ul class="contents">
+          <li><a href="#wing3d"><span>P-01</span>Wing3d<em>active research</em></a></li>
+          <li><a href="#copperline"><span>P-02</span>Copperline<em>active development</em></a></li>
+          <li><a href="#code-sdr"><span>P-03</span>Code-SDR<em>board routing</em></a></li>
+          <li><a href="#research-paper"><span>P-04</span>Generative design study<em>research draft</em></a></li>
+          <li><a href="#rcs-surrogate"><span>P-05</span>Estimation study<em>paper draft</em></a></li>
+          <li><a href="#aero-multiphysics-workbench"><span>P-06</span>Engineering workbench<em>in design</em></a></li>
+        </ul>
+      </div>
+
+      <div class="block" aria-labelledby="builds-h">
+        <div class="block-head">
+          <h2 id="builds-h">Builds</h2>
+          <span>Four flagship entries, then two supporting</span>
         </div>
 
-        <div class="projects-hero-visual">
-          <figure class="hero-panel hero-panel--full">
-            <img src="/assets/images/field/edf-front-cutout.png" alt="Electric ducted fan assembly, frontal rendering" />
-            <figcaption>
-              <strong>EDF / front section</strong>
-              <span>Rotor, stator and two inlet paths in one assembly.</span>
-            </figcaption>
-          </figure>
-          <figure class="hero-panel">
-            <img src="/assets/images/field/edf-inlet-top.png" alt="Top projection of the EDF inlet routing" />
-            <figcaption>
-              <strong>Inlet routing</strong>
-              <span>Split paths / top view</span>
-            </figcaption>
-          </figure>
-          <figure class="hero-panel">
-            <img src="/assets/images/field/polar_compare.png" alt="Aerodynamic polar comparison plot" />
-            <figcaption>
-              <strong>Wing solver</strong>
-              <span>Comparison plot / research</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="project-film" aria-label="Project film">
-        <div class="film-sticky">
-          <div class="film-visual film-visual--one"><img src="/assets/images/field/edf-front-cutout.png" alt="EDF front section showing two duct paths" loading="lazy" /><span>EDF / FRONT SECTION</span></div>
-          <div class="film-visual film-visual--two"><img src="/assets/images/field/edf-inlet-top.png" alt="Split inlet routing in top projection" loading="lazy" /><span>INLET / TOP PROJECTION</span></div>
-          <div class="film-visual film-visual--three"><img src="/assets/images/field/polar_compare.png" alt="Wing solver polar comparison plot" loading="lazy" /><span>WING3D / COMPARISON</span></div>
-        </div>
-        <div class="film-copy">
-          <div class="film-step"><small>NOTE 01 / GEOMETRY</small><h2>Start with a question.</h2><p>What should the shape do? The first pass is usually a rough model, not a finished answer.</p></div>
-          <div class="film-step"><small>NOTE 02 / CHECKS</small><h2>Keep the evidence.</h2><p>Solver output, comparison plots, and failed assumptions stay close to the work.</p></div>
-          <div class="film-step"><small>NOTE 03 / HARDWARE</small><h2>Make it real.</h2><p>The useful ending is a board, rotor, radio, or testable next step—not a prettier slide.</p></div>
-        </div>
-      </section>
-
-      <section class="projects-section section">
-        <div class="section-header" style="margin-bottom:28px;">
-          <div>
-            <div class="section-title" style="margin-bottom:10px;">
-              <span class="badge-num">01</span>
-              <span>Featured Projects</span>
+        <article id="wing3d" class="entry" data-project="wing3d">
+          <div class="entry__no">P-01</div>
+          <div class="entry__body">
+            <h3>Wing3d: a faster wing-flow solver</h3>
+            <span class="kind">Aerospace software · Python</span>
+            <p class="lead">
+              An engineering solver that aims to give answer-quality results several times faster than the established tool used as its reference,
+              reporting how uncertain each answer is instead of a single number.
+            </p>
+            <p class="status"><b>Still to prove</b><span>The speed target is a target, not a result, and the reference baseline is coarse enough that the comparison is a gap rather than parity.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="wing3d">Open project sheet</button>
             </div>
-            <p class="section-subtitle">
-              The current active thread — what I am building and iterating on right now.
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No figure published</b>
+              <span>Figures for this work are held back rather than shown, so no comparison plot appears here.</span>
+            </div>
+          </div>
+        </article>
+
+        <article id="copperline" class="entry" data-project="copperline">
+          <div class="entry__no">P-02</div>
+          <div class="entry__body">
+            <h3>Copperline: headless C++20 PCB autorouter</h3>
+            <span class="kind">EDA tooling · C++20 · CLI</span>
+            <p class="lead">
+              A headless PCB autorouter for agents: CLI-only and JSON-first, so routing is a repeatable, scriptable step instead of a GUI session.
+              It is the layout half of an agent-driven board loop.
+            </p>
+            <dl class="facts">
+              <dt>Interface</dt><dd>Routing problem and solution both travel as JSON; no desktop dependency.</dd>
+              <dt>Language</dt><dd>C++20, for board sizes where a scripting-language inner loop stops being affordable.</dd>
+              <dt>Wiring</dt><dd>The route is verified in-process before a full design-rule check runs on the board.</dd>
+            </dl>
+            <p class="status"><b>Still to prove</b><span>No routed board from Copperline has been published as a finished artifact yet.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="copperline">Open project sheet</button>
+            </div>
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No artefact published</b>
+              <span>No routed-board image is shown, because none is published. An unrelated study is not used in its place.</span>
+            </div>
+          </div>
+        </article>
+
+        <article id="code-sdr" class="entry" data-project="code-sdr">
+          <div class="entry__no">P-03</div>
+          <div class="entry__body">
+            <h3>Code-SDR: an open radio platform</h3>
+            <span class="kind">Radio hardware · embedded software</span>
+            <p class="lead">
+              Hardware and software for a flexible radio that runs its signal processing on a chip designed for speed rather than a general-purpose CPU,
+              so it can tune across a wide band in real time.
+            </p>
+            <p class="status"><b>Still to prove</b><span>The board is still being routed. Timing figures exist in the design notes and are not quoted as measured results.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="code-sdr">Open project sheet</button>
+            </div>
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No board image published</b>
+              <span>Board images are not published for now, and no unrelated photograph is used as a stand-in.</span>
+            </div>
+          </div>
+        </article>
+
+        <article id="research-paper" class="entry" data-project="research-paper">
+          <div class="entry__no">P-04</div>
+          <div class="entry__body">
+            <h3>Generative design study</h3>
+            <span class="kind">Research · machine learning · Python</span>
+            <p class="lead">
+              A research codebase that trains a generative model to propose candidate designs and then scores them automatically,
+              with a written record of what each scored result does and does not show.
+            </p>
+            <p class="status"><b>Still to prove</b><span>The repository describes itself as a proof of concept, and it is not a validated design system.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="research-paper">Open project sheet</button>
+            </div>
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No figure published</b>
+              <span>Results from this work are held back rather than shown, so no validity chart appears here.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="block" aria-labelledby="supporting-h">
+        <div class="block-head">
+          <h2 id="supporting-h">Supporting work</h2>
+          <span>Two entries</span>
+        </div>
+
+        <article id="rcs-surrogate" class="entry" data-project="rcs-surrogate">
+          <div class="entry__no">P-05</div>
+          <div class="entry__body">
+            <h3>Estimation study: fast predictions from costly analysis</h3>
+            <span class="kind">Research · machine learning · research writing</span>
+            <p class="lead">
+              A research paper asking whether trained models can replace a slow, expensive analysis during early screening,
+              keeping the slower method for final confirmation rather than doing it on every candidate.
+            </p>
+            <dl class="facts">
+              <dt>Baselines</dt><dd>Support vector machines and random forests for small and medium datasets.</dd>
+              <dt>Neural side</dt><dd>Dense networks, volumetric CNNs, recurrent models for frequency sweeps, hybrid CNN-transformer variants.</dd>
+            </dl>
+            <p class="status"><b>Still to prove</b><span>The paper is a draft. Its error and speedup targets are targets, and no result figure is published yet.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="rcs-surrogate">Open project sheet</button>
+            </div>
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No figure published</b>
+              <span>No result figure is shown, because none is published.</span>
+            </div>
+          </div>
+        </article>
+
+        <article id="aero-multiphysics-workbench" class="entry" data-project="aero-multiphysics-workbench">
+          <div class="entry__no">P-06</div>
+          <div class="entry__body">
+            <h3>Engineering workbench</h3>
+            <span class="kind">Software tooling · Python · local-first</span>
+            <p class="lead">
+              A local-first workbench for design loops that refuse to live inside a single tool. Modules exchange results as the loop runs
+              rather than once at the end, and the work stays on the machine.
+            </p>
+            <dl class="facts">
+              <dt>Coupling</dt><dd>State is exchanged per iteration between modules, not only at the end of a run.</dd>
+              <dt>Data</dt><dd>Runs and results stay local; no cloud dependency inside the loop.</dd>
+              <dt>Shape</dt><dd>Open modules and a workbench, rather than one black-box executable.</dd>
+            </dl>
+            <p class="status"><b>Still to prove</b><span>The first full loop is still in design, so no worked result has been published.</span></p>
+            <div class="entry__links">
+              <button class="text-link" type="button" data-project="aero-multiphysics-workbench">Open project sheet</button>
+            </div>
+          </div>
+          <div class="evidence">
+            <div class="none">
+              <b>No result published</b>
+              <span>No worked result is shown, because none is published.</span>
+            </div>
+            <p class="aside-note">
+              The <a href="#repositories">repository index</a> lists the remaining work as names and short summaries only.
+              Design detail for the hardware board is held privately, so no schematic, layout or hardware photograph is published here.
             </p>
           </div>
+        </article>
+      </div>
+
+      <div id="repositories" class="block" aria-labelledby="repos-h">
+        <div class="block-head">
+          <h2 id="repos-h">Repository index</h2>
+          <span>Eight repositories</span>
         </div>
-
-        <div class="projects-grid featured-grid">
-          <article class="project-card featured-card reveal" onclick="openProjectDetail('wing3d')">
-            <img src="/assets/images/field/polar_compare.png" alt="Wing3d aerodynamic polar comparison" class="project-image" />
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>Wing3d: Transonic Small-Disturbance Solver</h3>
-                </div>
-                <span class="project-tag">Aerospace / CFD / Python</span>
-                <div class="project-meta">
-                  <span>Active — Oct 2026</span>
-                  <span>Python</span>
-                </div>
-                <p class="project-description">
-                  A transonic small-disturbance (TSD) solver benchmark program: the goal is matching OpenFOAM-scale accuracy for wing flows at a meaningful fraction of the runtime — 3-5x faster per (geometry, Mach) case at matched accuracy.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>Hyperparameter-driven uncertainty quantification: grid family × epochs × supersonic-mask state</li>
-                    <li>Claims a CL ± band from the ensemble instead of a single point</li>
-                    <li>Every ablation and sensitivity measurement feeds the uncertainty bound</li>
-                  </ul>
-                </div>
-                <div class="project-links" style="margin-top:6px;">
-                  <a href="https://github.com/iamdarshg/wing3d" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub →</a>
-                  <span class="hint">CL ± bound reporting, ablation audit</span>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--active">Active Research</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured-card reveal">
-            <div class="project-art-placeholder" role="img" aria-label="No Copperline board-layout artifact is published yet"><strong>COPPERLINE / PCB</strong><span>No board-layout image published yet. The project is a CLI routing tool, not this EDF nesting study.</span></div>
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>Copperline: Headless PCB Autorouter for Agents</h3>
-                </div>
-                <span class="project-tag">C++20 / PCB / CLI Tooling</span>
-                <div class="project-meta">
-                  <span>Active — Oct 2026</span>
-                  <span>C++</span>
-                </div>
-                <p class="project-description">
-                  A headless C++20 PCB autorouter designed for agent-driven board layout: CLI-only, JSON-first, and scriptable. Turns routing into a repeatable operation instead of a GUI session.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>JSON-first interface — routing problems and solutions as data</li>
-                    <li>C++20 performance for real board sizes</li>
-                    <li>Built for the toolchain: agents and CI can call it</li>
-                  </ul>
-                </div>
-                <div class="project-links" style="margin-top:6px;">
-                  <a href="https://github.com/iamdarshg/copperline" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub →</a>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--active">Active Development</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured-card reveal" onclick="openProjectDetail('aero-mpw')">
-            <img src="/assets/images/field/smoke_cp.png" alt="Pressure and smoke visualization from aerodynamic simulation work" class="project-image" />
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>Aero-Multiphysics Workbench</h3>
-                </div>
-                <span class="project-tag">Simulation / Engineering / Python</span>
-                <div class="project-meta">
-                  <span>Active — Sep 2026</span>
-                  <span>Python</span>
-                </div>
-                <p class="project-description">
-                  Local-first, strongly coupled multiphysics engineering workbench. Built for design loops that refuse to live inside a single solver.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>Strongly coupled multi-physics orchestration</li>
-                    <li>Local-first: no cloud lock-in for simulation data</li>
-                    <li>Engineering-workbench approach, not a black box</li>
-                  </ul>
-                </div>
-                <div class="project-links" style="margin-top:6px;">
-                  <a href="https://github.com/iamdarshg/aero-multiphysics-workbench" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub →</a>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--active">In Design</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured-card reveal">
-            <div class="project-art-placeholder" role="img" aria-label="No Code-SDR board or signal-chain artifact is published yet"><strong>CODE-SDR / FPGA + RF</strong><span>No board or signal-chain image published yet. Aircraft analysis imagery is intentionally not used here.</span></div>
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>Code-SDR: Ultra-Wideband Software Defined Radio</h3>
-                </div>
-                <span class="project-tag">FPGA / RF / DSP</span>
-                <div class="project-meta">
-                  <span>Nov 2025 → Q1 2026</span>
-                  <span>Verilog / FPGA</span>
-                </div>
-                <p class="project-description">
-                  FPGA-accelerated SDR with a real-time processing pipeline. Complete implementation from Verilog HDL to the computer interface, targeting 105 MSPS throughput.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>LIF-MD6000 FPGA: 105 MSPS real-time processing, sub-10µs latency</li>
-                    <li>DSP chain: NCO mixing, 1024-point FFT, digital downconversion</li>
-                    <li>Dual-mode streaming: 750 Mbps processed / 950 Mbps raw ADC</li>
-                  </ul>
-                </div>
-                <div class="project-links" style="margin-top:6px;">
-                  <a href="https://github.com/iamdarshg/Code-SDR" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub →</a>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--active">Board Routing</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured-card reveal" onclick="openProjectDetail('research-paper')">
-            <img src="/assets/images/field/airshow_generated_geometry_g96_topk0075.png" alt="Generated aircraft geometry shown with validation projections" class="project-image" />
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>Aircraft Diffusion CFD: Generative Aerodynamic Design</h3>
-                </div>
-                <span class="project-tag">Research / AI-ML / CFD</span>
-                <div class="project-meta">
-                  <span>Dec 2025 → ongoing</span>
-                  <span>Python / CUDA</span>
-                </div>
-                <p class="project-description">
-                  GPU-accelerated generative design combining hybrid diffusion networks with computational fluid dynamics, optimizing aircraft structures for aerodynamic efficiency while preserving structural viability.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>Diffusion model paired with GPU-accelerated LBM CFD</li>
-                    <li>Progressive grid refinement: 16³ → 32³ voxels</li>
-                    <li>CLI workflow: training, generation, evaluation, STL export</li>
-                  </ul>
-                </div>
-                <div class="project-links" style="margin-top:6px;">
-                  <a href="https://github.com/iamdarshg/research-paper" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub →</a>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--research">Active Research</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card featured-card reveal" onclick="openProjectDetail('research-paper-2')">
-            <img src="/assets/images/field/smoke_cp.png" alt="Smoke and pressure visualization from aerodynamic research" class="project-image" />
-            <div class="project-content">
-              <div>
-                <div class="project-header">
-                  <h3>ML-Based Rapid RCS Estimation for UAV Stealth</h3>
-                </div>
-                <span class="project-tag">Research / ML regression / EM</span>
-                <div class="project-meta">
-                  <span>Research paper draft</span>
-                  <span>Python / EM sim</span>
-                </div>
-                <p class="project-description">
-                  Research paper exploring how trained regression models estimate UAV radar cross-section from electromagnetic simulation data — a fast screening layer before full-wave validation.
-                </p>
-                <div class="project-highlights">
-                  <ul>
-                    <li>Dense nets, volumetric CNNs, transformers, and physics-informed variants compared</li>
-                    <li>Dataset parameters across geometry, frequency, aspect angle, elevation, polarization</li>
-                    <li>12-week implementation roadmap with validation strategy</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="project-footer">
-                <span class="badge-status badge-status--research">Drafted Research</span>
-                <div class="project-links">
-                  <span class="hint">Click for details</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <section class="projects-section section">
-        <div class="section-header" style="margin-bottom:28px;">
-          <div>
-            <div class="section-title" style="margin-bottom:10px;">
-              <span class="badge-num">02</span>
-              <span>All Repositories</span>
-            </div>
-            <p class="section-subtitle">
-              Live GitHub feed — synced from my profile, sorted by recent activity. Click any card for the README snapshot.
-            </p>
+        <p class="repo-intro">
+          Further work, grouped by area rather than by star count. Design detail is held privately, so each row opens a short project sheet rather than a public source repo.
+        </p>
+        <div class="repo-list" id="repo-list">
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="wing3d">Wing3d</a>
+            <span class="repo-row__desc">A wing-flow solver built to run quickly, reported with its uncertainty.</span>
+            <span class="repo-row__meta"><span>Python</span><span>aerospace</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="copperline">Copperline</a>
+            <span class="repo-row__desc">A headless circuit-board router for automated design loops (command line, JSON in and out).</span>
+            <span class="repo-row__meta"><span>C++</span><span>tooling</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="aero-multiphysics-workbench">Engineering workbench</a>
+            <span class="repo-row__desc">A local-first workbench for design loops that touch several tools.</span>
+            <span class="repo-row__meta"><span>Python</span><span>tooling</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="code-sdr">Code-SDR</a>
+            <span class="repo-row__desc">Hardware and software for a flexible software-defined radio.</span>
+            <span class="repo-row__meta"><span>radio</span><span>embedded</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="research-paper">Generative design study</a>
+            <span class="repo-row__desc">Code and notes for an unpublished study on machine-learning generative design.</span>
+            <span class="repo-row__meta"><span>Python</span><span>research</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="esp-radar">esp-radar</a>
+            <span class="repo-row__desc">A small motion-sensing project built from three low-cost WiFi boards.</span>
+            <span class="repo-row__meta"><span>Rust</span><span>embedded</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="rustymd">rustymd</a>
+            <span class="repo-row__desc">A lightweight native Windows Markdown viewer with no Electron or webview.</span>
+            <span class="repo-row__meta"><span>Rust</span><span>tooling</span></span>
+          </div>
+          <div class="repo-row">
+            <a class="repo-jump" href="#" data-project="drone-v2">drone-v2</a>
+            <span class="repo-row__desc">Hardware and software for a control board. Details held privately.</span>
+            <span class="repo-row__meta"><span>hardware</span><span>private</span></span>
           </div>
         </div>
-
-        <div id="repo-feed" class="projects-grid all-projects-grid">
-          <p style="grid-column:1/-1;text-align:center;color:var(--faint);font-family:var(--font-mono);font-size:12px;">
-            Loading live repository feed from GitHub…
-          </p>
-        </div>
-      </section>
+        <p class="repo-source">
+          Every row opens a project sheet with the same status the entries above state, so a repository name never implies more than the work behind it.
+        </p>
+      </div>
     </main>
 
     <footer>
@@ -1032,14 +824,249 @@
     </footer>
   </div>
 
-  <div id="detail-modal" class="detail-modal" onclick="closeProjectDetail(event)">
-    <div class="detail-content" onclick="event.stopPropagation()">
-      <button class="detail-close" onclick="closeProjectDetail()">&times;</button>
-      <div id="detail-body"></div>
+  <dialog id="project-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet__bar">
+      <span id="sheet-kicker">Project sheet</span>
+      <button type="button" class="sheet__close" data-close-sheet aria-label="Close project sheet">Close</button>
     </div>
-  </div>
+    <div class="sheet__body" id="sheet-body"></div>
+  </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <template id="sheet-data">
+    <article id="data-wing3d">
+      <h3 class="d-title">Wing3d: a faster wing-flow solver</h3>
+      <p class="d-area">Aerospace software · Python</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Active research</dd></div>
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Detail</dt><dd>Held privately</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>An engineering solver that aims to give answer-quality results several times faster than the established tool used as its reference.</li>
+          <li>Each answer is reported with an uncertainty band rather than as a single number.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>The speed target remains a target, not a measured result.</li>
+          <li>The reference baseline is coarse enough that the comparison is a gap, not parity.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-copperline">
+      <h3 class="d-title">Copperline: headless C++20 PCB autorouter</h3>
+      <p class="d-area">EDA tooling · C++20 · CLI</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Active development</dd></div>
+        <div><dt>Language</dt><dd>C++</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>An automated circuit-board router that takes a JSON problem and returns a JSON solution, with no GUI dependency.</li>
+          <li>Built so routing can run from continuous integration, scripts, or an agent loop.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>No routed board has been published as a finished artifact yet.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-code-sdr">
+      <h3 class="d-title">Code-SDR: an open radio platform</h3>
+      <p class="d-area">Radio hardware · embedded software</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Board routing stage</dd></div>
+        <div><dt>Detail</dt><dd>Held privately</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>Hardware and software for a flexible radio that runs its signal processing on a chip designed for speed rather than a general-purpose CPU.</li>
+          <li>Built to tune across a wide band in real time without a desktop computer in the loop.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>Timing figures are design targets until a built board measures them.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-research-paper">
+      <h3 class="d-title">Generative design study</h3>
+      <p class="d-area">Research · machine learning · Python</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Research draft</dd></div>
+        <div><dt>Language</dt><dd>Python</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>A generative model that proposes candidate designs, paired with an automated scoring step so results can be checked rather than assumed.</li>
+          <li>A written record of what each scored result does and does not show.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>The repository describes itself as a proof of concept, not a validated design system.</li>
+          <li>The committed run does not pass all of the project's own validity checks.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-rcs-surrogate">
+      <h3 class="d-title">Estimation study: fast predictions from costly analysis</h3>
+      <p class="d-area">Research · machine learning · research writing</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Paper draft</dd></div>
+        <div><dt>Output</dt><dd>Research paper</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>Asks whether trained models can replace a slow, expensive analysis during early screening, keeping the slower method for final confirmation.</li>
+          <li>Compares simple baselines with larger models, and cares about whether the predictions are fast enough to be useful.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>The paper is a draft. Its targets are targets, and no result figure is published yet.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-aero-multiphysics-workbench">
+      <h3 class="d-title">Engineering workbench</h3>
+      <p class="d-area">Software tooling · Python</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>In design</dd></div>
+        <div><dt>Language</dt><dd>Python</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>A local-first workbench for design loops that touch several tools, with modules exchanging results as the loop runs.</li>
+        </ul>
+        <h4>What is not proven</h4>
+        <ul>
+          <li>No worked result has been published yet.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-esp-radar">
+      <h3 class="d-title">esp-radar: a small motion-sensing project</h3>
+      <p class="d-area">Embedded · Rust</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Repository</dd></div>
+        <div><dt>Language</dt><dd>Rust</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>A motion-sensing build made from three low-cost WiFi boards: one transmitter and two receivers working together.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-rustymd">
+      <h3 class="d-title">rustymd: a lightweight Windows Markdown viewer</h3>
+      <p class="d-area">Tooling · Rust</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Repository</dd></div>
+        <div><dt>Language</dt><dd>Rust</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>A small Markdown viewer for Windows with no Electron, webview or GPU framework, so it starts fast and stays light.</li>
+        </ul>
+      </div>
+    </article>
+    <article id="data-drone-v2">
+      <h3 class="d-title">Drone-v2: hardware and software for a control board</h3>
+      <p class="d-area">Hardware · firmware</p>
+      <dl class="d-facts">
+        <div><dt>Status</dt><dd>Hardware project</dd></div>
+        <div><dt>Detail</dt><dd>Held privately</dd></div>
+      </dl>
+      <div class="d-body">
+        <h4>What it is</h4>
+        <ul>
+          <li>A hardware and firmware stack for a general-purpose control board, built as one system rather than separate parts.</li>
+        </ul>
+        <h4>What is not published</h4>
+        <ul>
+          <li>Design detail, schematics, and hardware photographs are held privately and are not shown on this site.</li>
+        </ul>
+      </div>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+      var dialog = document.getElementById('project-sheet');
+      var body = document.getElementById('sheet-body');
+      var kicker = document.getElementById('sheet-kicker');
+      var lastOpener = null;
+
+      function openSheet(id, opener) {
+        var tpl = document.getElementById('sheet-data');
+        var data = tpl && tpl.content ? tpl.content.getElementById('data-' + id) : document.getElementById('data-' + id);
+        if (!data || !dialog || !body) return;
+        lastOpener = opener || null;
+        body.innerHTML = '';
+        Array.prototype.forEach.call([...data.children], function (node) {
+          if (node.classList.contains('d-link')) {
+            var a = document.createElement('a');
+            a.className = 'text-link';
+            a.href = node.getAttribute('data-href');
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = node.textContent.trim();
+            body.appendChild(a);
+            return;
+          }
+          if (node.id === 'sheet-title') node.id = '';
+          body.appendChild(node.cloneNode(true));
+        });
+        var title = body.querySelector('.d-title');
+        if (title) { title.id = 'sheet-title'; }
+        kicker.textContent = 'Project sheet · ' + id;
+        body.scrollTop = 0;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+        document.body.style.overflow = 'hidden';
+        var close = dialog.querySelector('[data-close-sheet]');
+        if (close) close.focus();
+      }
+
+      function closeSheet() {
+        if (!dialog) return;
+        if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+        else dialog.removeAttribute('open');
+        document.body.style.overflow = '';
+        if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+        lastOpener = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        var opener = e.target.closest('[data-project]');
+        if (opener) {
+          e.preventDefault();
+          openSheet(opener.getAttribute('data-project'), opener);
+          return;
+        }
+        if (e.target.closest('[data-close-sheet]')) closeSheet();
+      });
+
+      if (dialog) {
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) closeSheet();
+        });
+        dialog.addEventListener('close', function () {
+          document.body.style.overflow = '';
+        });
+      }
+      window.projectDetails = null;
+    })();
+  </script>
 </body>
 </html>

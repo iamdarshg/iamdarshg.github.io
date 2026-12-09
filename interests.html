@@ -4,110 +4,124 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interests | Darsh Gupta</title>
-  <meta name="description" content="Personal interests, hobbies, and the stories behind them." />
+  <meta name="description" content="Gym, swimming, Model UN, and games: the four things that keep a hardware and research practice sustainable." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='700' fill='%232ad4ff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/assets/css/shared.css" />
   <style>
-    .interests-head {
-      max-width: 64ch;
-      padding-bottom: 40px;
+    /* ------------------------------------------------------------------
+       Route-local styles only. An essay, set as running text with a margin
+       index. Hierarchy comes from size and colour, not from stacked
+       uppercase mono labels. No 10px labels, no dashed decoration, no
+       hover-colour swaps on prose. 4px rhythm throughout.
+       ------------------------------------------------------------------ */
+    .interests-page {
+      --ink-2: #a8b7c9;
+    }
+
+    [data-color-scheme="light"] .interests-page {
+      --ink-2: #3b4a5e;
+      --accent-text: #0369a1;
+    }
+
+    .essay-head {
+      max-width: 62ch;
+      padding: 0 0 32px;
       border-bottom: 1px solid var(--line-strong);
     }
 
-    .interests-head h1 {
-      margin: 16px 0 20px;
-      font: 400 clamp(42px, 6.4vw, 82px)/0.98 var(--font-editorial);
-      letter-spacing: -0.03em;
+    .essay-head h1 {
+      margin: 0 0 24px;
+      font: 400 clamp(44px, 6.8vw, 88px)/0.98 var(--font-editorial);
+      letter-spacing: -0.035em;
     }
 
-    .interests-head h1 em {
-      font-style: italic;
+    .essay-head h1 em {
+      font-style: normal;
       color: var(--accent);
     }
 
-    .interests-head p {
-      max-width: 54ch;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
+    .essay-head p {
+      color: var(--ink-2);
+      font-size: 18px;
+      line-height: 1.66;
     }
 
-    .interests-nav {
-      position: sticky;
-      top: 110px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .interests-nav a {
-      display: flex;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font: 500 12px var(--font-mono);
-      transition: color 180ms ease, border-color 180ms ease;
-    }
-
-    .interests-nav a::before {
-      content: attr(data-num);
-      color: var(--faint);
-    }
-
-    .interests-nav a:hover,
-    .interests-nav a.active {
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-
-    .interests-nav a.active::before {
-      color: var(--accent);
-    }
-
-    .interests-layout {
+    .essay {
       display: grid;
-      grid-template-columns: 176px minmax(0, 1fr);
-      gap: clamp(40px, 6vw, 88px);
-      margin-top: 52px;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 96px);
+      margin-top: 56px;
       align-items: start;
     }
 
-    .entry {
-      padding: 46px 0;
+    .margin-index {
+      position: sticky;
+      top: 112px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .margin-index li {
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 110px;
     }
 
-    .entry:first-child {
-      padding-top: 0;
+    .margin-index a {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      min-height: 44px;
+      padding: 11px 0;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      transition: color 160ms ease;
     }
 
-    .entry:last-child {
+    .margin-index a span {
+      color: var(--ink-2);
+      font: 500 14px var(--font-mono);
+    }
+
+    .margin-index a:hover,
+    .margin-index a.active {
+      color: var(--text);
+    }
+
+    .margin-index a.active span {
+      color: var(--accent);
+    }
+
+    .entry {
+      padding: 0 0 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 112px;
+    }
+
+    .entry:last-of-type {
       border-bottom: 0;
+      margin-bottom: 0;
       padding-bottom: 0;
     }
 
-    .entry__label {
-      color: var(--accent);
-      font: 600 10px var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .entry h2 {
+      max-width: 24ch;
+      font: 400 clamp(28px, 3.4vw, 40px)/1.14 var(--font-editorial);
+      letter-spacing: -0.02em;
     }
 
-    .entry h2 {
-      max-width: 20ch;
-      margin-top: 14px;
-      font: 400 clamp(27px, 3.2vw, 38px)/1.15 var(--font-editorial);
-      letter-spacing: -0.015em;
+    .entry h2 em {
+      font-style: normal;
+      color: var(--accent);
     }
 
     .entry p {
-      max-width: 66ch;
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.78;
+      max-width: 64ch;
+      margin-top: 18px;
+      color: var(--ink-2);
+      font-size: 18px;
+      line-height: 1.72;
     }
 
     .entry p strong {
@@ -115,67 +129,119 @@
       font-weight: 500;
     }
 
-    .interests-foot {
+    .entry .record-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 28px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .entry .record-line b {
+      margin-right: 8px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .essay-foot {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 14px;
-      margin-top: 44px;
-      padding-top: 22px;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 24px;
       border-top: 1px solid var(--line-strong);
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      color: var(--ink-2);
+      font-size: 16px;
     }
 
-    .interests-foot a {
-      font: 500 12px var(--font-mono);
+    .essay-foot a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 3px;
+      color: var(--text);
+      font-size: 15.5px;
     }
 
-    .easter-egg-trigger {
-      cursor: pointer;
-      border-bottom: 1px dashed var(--accent);
+    .essay-foot a:hover {
       color: var(--accent);
-      position: relative;
-      display: inline-block;
+      border-color: var(--accent);
     }
 
-    .easter-egg-trigger:hover {
-      color: var(--amber);
-      border-color: var(--amber);
+    .egg {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .egg:hover {
+      border-color: var(--accent);
+      color: var(--text);
     }
 
     @media (max-width: 960px) {
-      .interests-layout {
+      .essay {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 32px;
       }
-      .interests-nav {
+      .margin-index {
         position: static;
-        flex-direction: row;
+        display: flex;
         flex-wrap: wrap;
-        gap: 0 22px;
+        gap: 0 32px;
+        border-bottom: 1px solid var(--line);
       }
-      .interests-nav a {
+      .margin-index li {
         border-bottom: 0;
-        padding: 6px 0;
+      }
+      .margin-index a {
+        min-height: 40px;
+        grid-template-columns: auto minmax(0, 1fr);
       }
     }
 
     @media (max-width: 560px) {
-      .interests-head h1 {
-        font-size: clamp(38px, 11vw, 48px);
+      .essay-head h1 {
+        font-size: clamp(38px, 11.4vw, 50px);
       }
-      .interests-head p,
+      .essay-head p,
       .entry p {
-        font-size: 15px;
+        font-size: 17px;
       }
       .entry {
-        padding: 34px 0;
+        padding-bottom: 40px;
+        margin-bottom: 40px;
       }
+      .entry h2 {
+        font-size: 28px;
+      }
+    }
+
+    [data-color-scheme="light"] .interests-page .essay-head h1 em {
+      color: var(--accent-text);
+    }
+
+    [data-color-scheme="light"] .interests-page .margin-index a.active span {
+      color: var(--accent-text);
+    }
+
+    /* footer links are 12px prose: the ink-tuned accent is too light on paper */
+    [data-color-scheme="light"] footer a,
+    [data-color-scheme="light"] footer .footer-links a:hover {
+      color: var(--ink-2);
+    }
+
+    [data-color-scheme="light"] footer a:hover {
+      color: var(--accent-text);
     }
   </style>
 </head>
@@ -204,55 +270,56 @@
     </header>
 
     <main>
-      <div class="interests-head">
-        <div class="section-title">
-          <span class="badge-num">05</span>
-          <span>Interests</span>
-        </div>
+      <div class="essay-head">
         <h1>The rest of <em>the week</em>.</h1>
-        <p>Four things I do that aren't aerospace. They're the reason I can still sit at a desk for the other five days.</p>
+        <p>Four things I do that are not aerospace. They are the reason I can still sit at a desk for the other five days.</p>
       </div>
 
-      <div class="interests-layout">
+      <div class="essay">
         <aside>
-          <nav class="interests-nav" aria-label="Interests">
-            <a href="#gym" data-num="01">Gym</a>
-            <a href="#swimming" data-num="02">Swimming</a>
-            <a href="#muns" data-num="03">MUNs</a>
-            <a href="#gaming" data-num="04">Gaming</a>
+          <nav aria-label="Sections of this essay">
+            <ul class="margin-index">
+              <li><a href="#gym"><span>01</span>Gym</a></li>
+              <li><a href="#swimming"><span>02</span>Swimming</a></li>
+              <li><a href="#muns"><span>03</span>Model UN</a></li>
+              <li><a href="#gaming"><span>04</span>Gaming</a></li>
+            </ul>
           </nav>
         </aside>
 
         <div>
           <article id="gym" class="entry">
-            <div class="entry__label">01 / Gym</div>
             <h2>The only scoreboard I can't argue with.</h2>
             <p>I started in the middle of a stretch where most of my day was a screen. Training is the opposite of that: physical, repetitive, and completely uninterested in my opinion.</p>
             <p>A missed lift doesn't need a theory. It tells me what to work on next week. Then I go home and sleep properly, which turns out to be most of the programme.</p>
           </article>
 
           <article id="swimming" class="entry">
-            <div class="entry__label">02 / Swimming</div>
             <h2>An hour with no notifications.</h2>
             <p>Swimming is the quietest part of my week. Fixed distance, repeated stroke, nothing to check and no way to answer a message.</p>
             <p>I usually come out with a better question than the one I went in with. Most days that's more useful than an answer.</p>
           </article>
 
           <article id="muns" class="entry">
-            <div class="entry__label">03 / MUNs</div>
             <h2>Learning to make a case in plain language.</h2>
-            <p>Harvard MUN in 2023 and 2024, plus IIT Techfest MUN. The part that stuck wasn't winning the room. It was learning to turn a complicated position into something another person could actually respond to.</p>
-            <p>I use it every time I have to explain a design decision to someone who wasn't sitting in the CAD file with me.</p>
+            <p><strong>Harvard MUN in 2023 and 2024</strong>, plus <strong>IIT Techfest MUN</strong>. The part that stuck wasn't winning the room. It was learning to turn a complicated position into something another person could actually respond to.</p>
+            <p>I use it every time I have to explain a design decision to someone who wasn't sitting in the CAD file with me: what the tradeoff was, what the evidence is, and what I would change.</p>
+            <div class="record-line">
+              <span><b>HMUN</b>2023 · 2024</span>
+              <span><b>IIT Techfest MUN</b>delegate</span>
+            </div>
           </article>
 
           <article id="gaming" class="entry">
-            <div class="entry__label">04 / Gaming</div>
             <h2>Where I learned to build systems.</h2>
             <p>Minecraft was the first place I built something with no worksheet telling me the answer. Gather materials, test the idea, break it, try again. The loop felt familiar long before I had a name for it.</p>
-            <p>I still play <span class="easter-egg-trigger technoblade-text" id="technoblade-trigger">Minecraft</span>, Trackmania, and Overwatch. Different kinds of attention: planning a build, finding a faster line, making a call when the round is already going badly.</p>
+            <p>The three I keep coming back to ask for different kinds of attention: <strong>Minecraft</strong> for planning a build, <strong>Trackmania</strong> for finding a faster line and grinding it until it holds, and <strong>Overwatch</strong> for making a call when the round is already going badly.</p>
+            <div class="record-line">
+              <span><b>Currently</b>Minecraft · Trackmania · Overwatch</span>
+            </div>
           </article>
 
-          <div class="interests-foot">
+          <div class="essay-foot">
             <span>The technical side lives on the <a href="/projects.html">projects page</a>.</span>
             <a href="/contact.html">Say hello →</a>
           </div>
@@ -270,7 +337,7 @@
     </footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
 </body>
 </html>
