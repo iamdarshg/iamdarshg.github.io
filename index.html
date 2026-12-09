@@ -686,6 +686,55 @@
     }
     .work-row > * { min-width: 0; }
     .work-row span { overflow-wrap: anywhere; }
+
+    /* ---- hero presentation mesh ------------------------------------------
+       A WebGL layer over the hero field, plus a static SVG fallback carrying
+       the same silhouette. The fallback is what a browser without JS or
+       without WebGL sees, so the hero is never empty; the canvas is revealed
+       only after a real frame has been drawn (data-mesh="webgl").
+       -------------------------------------------------------------------- */
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      color: var(--hero-muted);
+    }
+    .hero-mesh__canvas,
+    .hero-mesh__fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-mesh__canvas { opacity: 0; transition: opacity 700ms ease; }
+    .hero-mesh__fallback {
+      transition: opacity 500ms ease;
+      padding: 14% 8% 16%;
+      opacity: .85;
+    }
+    .hero-mesh[data-mesh="webgl"] .hero-mesh__canvas { opacity: 1; }
+    .hero-mesh[data-mesh="webgl"] .hero-mesh__fallback { opacity: 0; }
+
+    /* On wide screens the object sits in the right of the field, clear of the
+       copy column; on narrow screens it is a quiet band beneath the type. */
+    @media (min-width: 861px) {
+      .hero-mesh { left: auto; right: 0; width: min(58%, 780px); }
+      .hero-mesh__fallback { padding: 20% 2% 22% 0; }
+    }
+    @media (max-width: 860px) {
+      /* On a phone the copy runs nearly the full width, so the object cannot sit
+         behind it. Reserve a real band BELOW the text in the flow (the stage is
+         display:flex, so padding-bottom pushes the copy up and opens the space),
+         then pin the mesh inside that reserved band. Overlap is prevented by
+         layout rather than by z-index, so it holds at any copy length. */
+      .launch-stage { padding-bottom: 172px; }
+      .hero-mesh { inset: auto 0 10px 0; height: 148px; }
+      .hero-mesh__fallback { padding: 0 16%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mesh__canvas, .hero-mesh__fallback { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -716,6 +765,36 @@
       <section class="launch-scene" aria-label="Darsh Gupta portfolio introduction">
         <div class="launch-stage">
           <div class="launch-grid" aria-hidden="true"></div>
+          <!-- Presentation mesh.
+               The <canvas> is drawn by assets/js/hero-mesh.js from
+               assets/models/glide-presentation.glb. The figure beneath it is the
+               static fallback: it uses the same silhouette geometry, is visible
+               when JS/WebGL are unavailable, and is faded out only after a real
+               frame has been drawn.
+               The model is an original abstract presentation mesh, not a CAD
+               export and not the earlier ducted-fan render. -->
+          <div class="hero-mesh" id="hero-mesh" data-mesh="pending" aria-hidden="true">
+            <canvas class="hero-mesh__canvas" width="640" height="480"></canvas>
+            <svg class="hero-mesh__fallback" viewBox="-2.35 -0.55 4.7 1.9"
+                 role="img" aria-label="Abstract stylised glider silhouette"
+                 focusable="false" aria-hidden="false">
+              <g fill="none" stroke="currentColor" stroke-width="0.018"
+                 stroke-linejoin="round" vector-effect="non-scaling-stroke">
+                <path d="M -2.05 -0.16 L -0.075 0.10 L 0.075 0.10 L 2.05 -0.16
+                         L 1.62 -0.19 L 0.19 0.02 L -0.19 0.02 L -1.62 -0.19 Z"
+                      fill="currentColor" fill-opacity="0.16"/>
+                <path d="M 0.075 0.02 Q 0.10 0.055 -0.02 0.056 L -0.15 0.05
+                         Q -0.055 0.028 -0.055 0.02 Z"
+                      fill="currentColor" fill-opacity="0.28"/>
+                <path d="M -1.03 0.03 Q -0.62 0.135 -0.18 0.128 L 0.18 0.128
+                         Q 0.62 0.135 1.03 0.03 L 0.60 0.018 L 0.20 0.028
+                         L -0.20 0.028 L -0.60 0.018 Z"
+                      fill="currentColor" fill-opacity="0.14"/>
+                <path d="M -0.035 0.058 L -0.058 0.235 L 0.028 0.232 L 0.030 0.062 Z"
+                      fill="currentColor" fill-opacity="0.26"/>
+              </g>
+            </svg>
+          </div>
           <div class="launch-copy launch-copy--top">
             <span class="launch-eyebrow">DARSH GUPTA · GRADE 12 · BENGALURU</span>
             <h1>I build it.<br /> Then I <em>prove it.</em></h1>
@@ -862,5 +941,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/hero-mesh.js" defer></script>
 </body>
 </html>
