@@ -197,6 +197,22 @@
       object-fit: contain;
     }
 
+    .reel-prev {
+      margin-top: 14px;
+      max-width: 420px;
+    }
+
+    .reel-prev summary {
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--ink-body);
+      padding: 6px 0;
+    }
+
+    .reel-prev .reel-video {
+      margin-top: 8px;
+    }
+
     .reel-figure figcaption {
       margin-top: 10px;
       color: var(--ink-body);
@@ -642,16 +658,25 @@
             <h2 id="reel-h">Hardware reveal</h2>
             <figure class="reel-figure">
               <video id="reel" class="reel-video" width="720" height="1280" preload="none" playsinline
-                     controls poster="/assets/video/Mitayi-Copperline-Hardware-Reveal-poster.jpg"
-                     aria-label="Ten-second reveal of the Mitayi Pico r0.5: the populated board, then three Copperline routes growing across it">
-                <source src="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4" type="video/mp4" />
-                <a href="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4">Watch the 10-second reveal (MP4, 10.5 s, 720&#215;1280)</a>
+                     controls poster="/assets/video/Mitayi-Copperline-24Span-8Wave-Reveal-poster.jpg"
+                     aria-label="Ten-second 3D reveal of the Mitayi Pico r0.5: the RP2040 package, then 24 rerouted spans growing across the board in eight waves">
+                <source src="/assets/video/Mitayi-Copperline-24Span-8Wave-Reveal.mp4" type="video/mp4" />
+                <a href="/assets/video/Mitayi-Copperline-24Span-8Wave-Reveal.mp4">Watch the 10-second reveal (MP4, 10 s, 720&#215;1280)</a>
               </video>
-              <figcaption><b>Fig. 1</b> The real Mitayi Pico r0.5 with three Copperline routes grafted in: JP5 to D2, D2 to R7, and R8 to D3.
-                <span class="source">Bright gold lines are the three verified routes; the dim copper is the board's own existing copper. Checked by KiCad DRC on identically refilled boards: 0 unconnected and the same 135 pre-existing markers before and after.
+              <figcaption><b>Fig. 1</b> Twenty-four rerouted spans, shown in eight waves across the real Mitayi Pico r0.5 board in 3D.
+                <span class="source">Bright gold lines are the spans Copperline generated and that passed KiCad DRC; dim copper is the board's own. 26 distinct routes were verified together on the composite board: 135 markers before and after, 0 unconnected. Wave order and camera moves are editorial. The RP2040 package shell is illustrative and not to scale.
                   <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">Board source, commit 63bb09da, MIT</a>.</span>
               </figcaption>
             </figure>
+            <details class="reel-prev">
+              <summary>Previous reveal: three routes, 10.5 s</summary>
+              <video id="reel-prev" class="reel-video" width="720" height="1280" preload="none" playsinline
+                     controls poster="/assets/video/Mitayi-Copperline-Hardware-Reveal-poster.jpg"
+                     aria-label="Previous ten-second reveal: three Copperline routes on the populated Mitayi Pico r0.5">
+                <source src="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4" type="video/mp4" />
+                <a href="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4">Watch the previous reveal (MP4, 10.5 s)</a>
+              </video>
+            </details>
           </section>
 
           <section class="w-lead" aria-labelledby="lead-h">
