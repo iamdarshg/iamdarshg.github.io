@@ -184,9 +184,19 @@
     .w-artifact figcaption {
       margin-top: 10px;
       max-width: 72ch;
-      color: var(--ink-line);
+      color: var(--ink-body);
       font-size: 16px;
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 560px) {
+      .w-artifact img {
+        cursor: zoom-in;
+      }
+      .w-artifact figcaption {
+        font-size: 16.5px;
+        line-height: 1.62;
+      }
     }
 
     .w-artifact figcaption b {
@@ -523,7 +533,7 @@
           <p class="w-line">One tool I can show you end to end, then the rest of the work as it stands.</p>
 
           <section class="w-lead" aria-labelledby="lead-h">
-            <h2 id="lead-h"><a href="#copperline" data-project="copperline">Copperline</a></h2>
+            <h2 id="lead-h"><a href="#lead-h" data-project="copperline">Copperline</a></h2>
             <figure class="w-artifact">
               <img src="/assets/images/workbench/copperline-workflow.svg" alt="The Copperline workflow: a Specctra DSN board is routed with seed 42 into a routed.ses file and a JSON report, then verify checks that route file independently and prints JSON tagged copperline/route-report/1." width="1000" height="520" />
               <figcaption><b>Fig. 1</b> A command-line circuit-board router: board in, routed file out, checked by a separate verify step. Drawn from the command lines in the project's public README.
@@ -573,7 +583,7 @@
         <aside class="w-rail" aria-label="Index">
           <h2>On this page</h2>
           <ul>
-            <li><a href="#copperline" data-project="copperline">Copperline</a></li>
+            <li><a href="#lead-h" data-project="copperline">Copperline</a></li>
             <li><a href="#wing3d" data-project="wing3d">Wing3d</a></li>
             <li><a href="#code-sdr" data-project="code-sdr">Code-SDR</a></li>
             <li><a href="#generative-design" data-project="generative-design">Generative design</a></li>
