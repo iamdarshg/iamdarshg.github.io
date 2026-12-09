@@ -4,9 +4,11 @@
  * full 3D library would be ~600 KB for one 56 KB object. This file parses the
  * GLB itself and draws it with a few hundred lines of raw WebGL.
  *
- * The model is an ORIGINAL presentation-only mesh (assets/models/
- * glide-presentation.glb). It is not a CAD export and not the earlier
- * ducted-fan design. See scripts/make-hero-mesh.py for provenance.
+ * The model is a REAL public board, not an illustration:
+ *   assets/models/devboard-presentation.glb, coalesced from the kicad-cli 9.0.7
+ *   GLB export of public commit 99d4b5f, path boards/devboard/d181_fab.kicad_pcb
+ *   (blob c7d6dcf4). Display geometry only; no schematics, dimensions or labels.
+ *   See scripts/coalesce-devboard-glb.py for the full transform and provenance.
  *
  * Behaviour contract:
  *   - progressive enhancement: the static fallback in the HTML is already
@@ -20,11 +22,15 @@
 (function () {
   "use strict";
 
-  var HOST_ID = "hero-mesh";
-  var SRC = "/assets/models/glide-presentation.glb";
-
-  var host = document.getElementById(HOST_ID);
+  var K = window.DSH_HERO_MESH;
+  var host = document.getElementById((K && K.hostId) || "hero-mesh");
   if (!host) return;
+
+  // The model path is data on the host, so one viewer can serve a selector of
+  // several genuine boards without fetching them all. Only the selected card is
+  // ever loaded; switching sets data-model and calls reload().
+  var SRC = (K && K.src) || host.getAttribute("data-model")
+    || "/assets/models/devboard-presentation.glb";
 
   var canvas = host.querySelector("canvas");
   var fallback = host.querySelector(".hero-mesh__fallback");
@@ -125,12 +131,18 @@
   var FS = [
     "precision mediump float;",
     "varying vec3 vN;",
-    "uniform vec3 uColor; uniform vec3 uKey; uniform vec3 uFill; uniform float uOpacity;",
+    "uniform vec3 uColor; uniform vec3 uKey; uniform vec3 uFill;",
+    "uniform float uAmbient; uniform float uRim; uniform float uOpacity;",
     "void main(){",
     "  vec3 n = normalize(vN);",
     "  float d = max(dot(n, normalize(uKey)), 0.0);",
     "  float f = max(dot(n, normalize(uFill)), 0.0) * 0.45;",
-    "  vec3 c = uColor * (0.34 + 0.72 * d) + vec3(0.16,0.34,0.52) * f;",
+    // Fresnel-ish rim so the silhouette keeps a defined edge against a field of
+    // similar luminance - this is what stops it reading as a faint streak.
+    "  vec3 v = vec3(0.0, 0.0, 1.0);",
+    "  float rim = pow(1.0 - max(dot(n, v), 0.0), 2.2);",
+    "  vec3 c = uColor * (uAmbient + (1.0 - uAmbient) * d) + vec3(0.16,0.34,0.52) * f;",
+    "  c += uColor * rim * uRim;",
     "  gl_FragColor = vec4(c, uOpacity);",
     "}",
   ].join("\n");
@@ -164,8 +176,21 @@
     color: gl.getUniformLocation(prog, "uColor"),
     key: gl.getUniformLocation(prog, "uKey"),
     fill: gl.getUniformLocation(prog, "uFill"),
+    ambient: gl.getUniformLocation(prog, "uAmbient"),
+    rim: gl.getUniformLocation(prog, "uRim"),
     opacity: gl.getUniformLocation(prog, "uOpacity"),
   };
+
+  /* Shading depends on the palette. On the near-black field the shell needs a
+     much higher ambient floor and a stronger rim, otherwise the object measures
+     ~1.8:1 against its own background and reads as a faint streak. On the light
+     field the same values would wash it out, so they are read per scheme. */
+  function shadeFor() {
+    var light = document.documentElement.getAttribute("data-color-scheme") === "light";
+    return light
+      ? { ambient: 0.30, rim: 0.10, opacity: 0.92 }
+      : { ambient: 0.62, rim: 0.38, opacity: 1.0 };
+  }
 
   // --------------------------------------------------------------- mat4 utils
   function mat4() { return new Float32Array(16); }
@@ -264,7 +289,7 @@
   // Fraction of the canvas the object should span on its LIMITING axis.
   // The hero is a wide band on desktop and a short strip on mobile, so target
   // a fill that reads at both rather than one fixed camera distance.
-  var FILL = 0.80;
+  var FILL = 0.86;
 
   function computeFit() {
     if (!prims) return;
@@ -286,7 +311,7 @@
 
   /* Project the bounding box through the same rotation the model will use, so
      framing is based on what the object actually covers on screen rather than
-     on its bounding sphere. A glider is ~8x wider than it is tall, and a sphere
+     on its bounding sphere. A flat board is far wider than it is thick, and a sphere
      fit wastes most of the frame. */
   function projectedHalfExtents(yaw, pitch, s) {
     var cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -318,8 +343,7 @@
   }
 
   function draw(now) {
-    var reduce = window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = stillFrame;
     var t = reduce ? 0 : (now - t0) / 1000;
 
     resize();
@@ -333,10 +357,18 @@
     var fovy = Math.PI / 5.4;
     perspective(proj, fovy, aspect, 0.1, 100);
 
-    // gentle reveal rotation, then a slow drift; still when reduced-motion
-    var yaw = -0.72 + (reduce ? 0 : Math.sin(t * 0.20) * 0.20);
-    var pitch = -0.34 + (reduce ? 0 : Math.sin(t * 0.15) * 0.045);
-    var bob = reduce ? 0 : Math.sin(t * 0.5) * 0.012;
+    // The asset is a flat PCB lying in XZ with its COMPONENT side facing +Y (that
+// orientation is baked into the GLB, not applied here).
+//
+// rotX(theta) in this file maps (0,1,0) -> (0, cos, sin). The camera looks along
+// -Z and sees whatever faces +Z, so showing the component side requires
+// theta = +PI/2 to point +Y at the camera. A little LESS than PI/2 keeps it a
+// three-quarter view instead of dead flat-on. The earlier value, -1.02, pointed
+// the face AWAY from the camera and showed the board nearly edge-on, which is
+// what made it read as a diagonal sliver.
+    var yaw = -0.30 + (reduce ? 0 : Math.sin(t * 0.18) * 0.10);
+    var pitch = 1.26 + (reduce ? 0 : Math.sin(t * 0.14) * 0.030);
+    var bob = reduce ? 0 : Math.sin(t * 0.5) * 0.006;
 
     // ONE normalisation only. The model is unitless, so scale it to unit radius
     // exactly once; the camera is then placed by how much of the frame that
@@ -367,7 +399,10 @@
     gl.uniformMatrix4fv(U.model, false, model);
     gl.uniform3fv(U.key, new Float32Array([-0.4, 0.72, 0.62]));
     gl.uniform3fv(U.fill, new Float32Array([0.8, -0.35, 0.45]));
-    gl.uniform1f(U.opacity, 1.0);
+    var shade = shadeFor();
+    gl.uniform1f(U.ambient, shade.ambient);
+    gl.uniform1f(U.rim, shade.rim);
+    gl.uniform1f(U.opacity, shade.opacity);
 
     prims.list.forEach(function (p) {
       gl.uniform3fv(U.color, new Float32Array(p.color));
@@ -394,9 +429,17 @@
 
   // ------------------------------------------------------------------ lifecycle
   var running = true, visible = true, rafId = 0, drew = false;
+  var stillFrame = !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function loop(now) {
     if (!running || !visible || !prims) return;
+    if (stillFrame) {
+      // Reduced motion: draw ONE frame and stop scheduling. Re-requesting the
+      // same frame forever pins a core on software rasterisers (the animation
+      // never changes, so the redraw is pure waste).
+      if (drew) return;
+    }
     try {
       draw(now);
       if (!drew) {
@@ -411,6 +454,7 @@
       fail("draw: " + e.message);
       return;
     }
+    if (stillFrame) return;   // no further frames
     rafId = requestAnimationFrame(loop);
   }
 
@@ -418,27 +462,127 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-      if (visible && running && prims) rafId = requestAnimationFrame(loop);
+      if (visible && running && prims && !drew) rafId = requestAnimationFrame(loop);
     }, { threshold: 0.02 }).observe(canvas);
   }
   document.addEventListener("visibilitychange", function () {
     visible = !document.hidden;
-    if (visible && running && prims) rafId = requestAnimationFrame(loop);
+    if (visible && running && prims && !drew) rafId = requestAnimationFrame(loop);
   });
 
-  fetch(SRC, { credentials: "same-origin" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.arrayBuffer();
-    })
-    .then(function (buf) {
-      var parsed;
-      try { parsed = parseGLB(buf); }
-      catch (e) { fail("parse: " + e.message); return; }
-      try { upload(parsed); } catch (e) { fail("upload: " + e.message); return; }
-      computeFit();
-      t0 = performance.now();
-      rafId = requestAnimationFrame(loop);
-    })
-    .catch(function (e) { fail("fetch: " + (e && e.message)); });
+  /* Load the model OFF the critical path.
+     The 4.6 MB GLB must never compete with the hero's text and the poster for
+     bandwidth or main-thread time, so the fetch waits until the page is idle
+     (requestIdleCallback, with a timeout fallback) and only then starts. The
+     poster is already visible at that point, so LCP is the poster, not the mesh.
+     The board is never downscaled to save bytes - geometry is untouched; only the
+     START of the transfer is deferred. */
+  /* Race control for rapid selection changes.
+     Two independent guards, because they cover different failure modes:
+       1. AbortController cancels the in-flight bytes, so a superseded multi-MB
+          download stops consuming bandwidth instead of landing later.
+       2. A generation counter is checked at EVERY async boundary (and in the
+          failure path). Abort is cooperative and racy - a fetch that already
+          resolved can still deliver - so a stale generation must be rejected even
+          if abort did not fire in time. Stale FAILURES are rejected too, or an
+          aborted older request would overwrite the newest selection with an error
+          poster.
+     Also guards the initial idle load, so fast swiping cannot kick a second one. */
+  var loadGen = 0;
+  var inflight = null;
+
+  function releaseGeometry() {
+    if (!prims) return;
+    prims.list.forEach(function (p) {
+      if (p.vboPos) gl.deleteBuffer(p.vboPos);
+      if (p.vboNrm) gl.deleteBuffer(p.vboNrm);
+      if (p.ibo) gl.deleteBuffer(p.ibo);
+    });
+    prims = null;
+  }
+
+  function cancelInflight() {
+    if (inflight) {
+      try { inflight.abort(); } catch (e) { /* already settled */ }
+      inflight = null;
+    }
+  }
+
+  function startLoad() {
+    var myGen = ++loadGen;
+    cancelInflight();
+
+    var ctrl = ("AbortController" in window) ? new window.AbortController() : null;
+    inflight = ctrl;
+
+    fetch(SRC, { credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (myGen !== loadGen) throw { stale: true };   // superseded mid-flight
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        if (myGen !== loadGen) return;                  // superseded during read
+        var parsed;
+        try { parsed = parseGLB(buf); }
+        catch (e) { if (myGen === loadGen) fail("parse: " + e.message); return; }
+        try { releaseGeometry(); upload(parsed); }
+        catch (e) { if (myGen === loadGen) fail("upload: " + e.message); return; }
+        if (myGen !== loadGen) return;
+        inflight = null;
+        computeFit();
+        t0 = performance.now();
+        rafId = requestAnimationFrame(loop);
+      })
+      .catch(function (e) {
+        if (e && e.stale) return;                       // superseded: stay quiet
+        if (myGen !== loadGen) return;                  // STALE FAILURE: ignore
+        inflight = null;
+        if (e && e.name === "AbortError") return;       // cancelled on purpose
+        fail("fetch: " + (e && e.message));
+      });
+  }
+
+  var initialScheduled = false;
+
+  function scheduleLoad() {
+    // Guard the initial idle load: 'load' plus a readyState check could otherwise
+    // both fire, and a fast swipe could add a third. Only one scheduled start is
+    // allowed; dshHeroMeshShow bypasses this deliberately via startLoad().
+    if (initialScheduled) return;
+    initialScheduled = true;
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(function () { startLoad(); }, { timeout: 1600 });
+    } else {
+      setTimeout(function () { startLoad(); }, 900);
+    }
+  }
+
+  // Wait for the first paint AND for the poster to be decoded, so the fallback is
+  // genuinely on screen before several megabytes start moving.
+  if (document.readyState === "complete") {
+    scheduleLoad();
+  } else {
+    window.addEventListener("load", scheduleLoad, { once: true });
+  }
+
+  /* Selector hook. The page calls this to show a different genuine board.
+     Nothing is prefetched: the previous model's GPU buffers are released and the
+     new one starts loading only when this is called, so two full boards are never
+     resident at once. */
+  window.dshHeroMeshShow = function (src) {
+    if (!src || src === SRC) return;
+    SRC = src;
+    stillFrame = !!(window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // Cancel whatever is in flight and release the old geometry BEFORE the next
+    // fetch, so only the selected asset is ever resident.
+    cancelInflight();
+    releaseGeometry();
+    drew = false;
+    host.setAttribute("data-mesh", "pending");
+    host.setAttribute("data-mesh-tris", "0");
+    if (fallback) { fallback.style.opacity = "1"; fallback.setAttribute("aria-hidden", "false"); }
+    startLoad();
+  };
 })();

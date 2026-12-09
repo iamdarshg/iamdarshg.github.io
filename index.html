@@ -710,8 +710,10 @@
     .hero-mesh__canvas { opacity: 0; transition: opacity 700ms ease; }
     .hero-mesh__fallback {
       transition: opacity 500ms ease;
-      padding: 14% 8% 16%;
-      opacity: .85;
+      object-fit: contain;
+      object-position: center;
+      padding: 4% 5%;
+      opacity: 1;
     }
     .hero-mesh[data-mesh="webgl"] .hero-mesh__canvas { opacity: 1; }
     .hero-mesh[data-mesh="webgl"] .hero-mesh__fallback { opacity: 0; }
@@ -720,20 +722,152 @@
        copy column; on narrow screens it is a quiet band beneath the type. */
     @media (min-width: 861px) {
       .hero-mesh { left: auto; right: 0; width: min(58%, 780px); }
-      .hero-mesh__fallback { padding: 20% 2% 22% 0; }
+      .hero-mesh__fallback { padding: 2%; }
     }
     @media (max-width: 860px) {
       /* On a phone the copy runs nearly the full width, so the object cannot sit
-         behind it. Reserve a real band BELOW the text in the flow (the stage is
-         display:flex, so padding-bottom pushes the copy up and opens the space),
-         then pin the mesh inside that reserved band. Overlap is prevented by
-         layout rather than by z-index, so it holds at any copy length. */
-      .launch-stage { padding-bottom: 172px; }
-      .hero-mesh { inset: auto 0 10px 0; height: 148px; }
-      .hero-mesh__fallback { padding: 0 16%; }
+         behind it. Group the model with its selector instead of stranding each
+         separately: the stage is a flex column, so ordering puts copy, then the
+         board, then the name/provenance + prev/next immediately under it. The
+         band is a real in-flow row now, not an absolutely pinned strip, so the
+         label beneath it is unambiguously attached to the thing it describes. */
+      .launch-stage { padding-bottom: 8px; }
+      .launch-copy--top { order: 1; }
+      .hero-mesh {
+        order: 2;
+        position: relative;
+        inset: auto;
+        height: 258px;
+        width: 100%;
+        margin-top: 4px;
+      }
+      .hero-mesh__fallback { padding: 0 3%; }
+      .mesh-picker { order: 3; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-mesh__canvas, .hero-mesh__fallback { transition: none; }
+    }
+
+    /* ---- project selector ------------------------------------------------
+       Sits under the hero copy as a compact strip: swipable track, visible
+       previous/next buttons, and slide dots. Colours come from the existing
+       hero tokens so both palettes stay as they were.
+       ------------------------------------------------------------------- */
+    .mesh-picker {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 26px;
+    }
+    .mesh-picker__track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+    }
+    .mesh-picker__track::-webkit-scrollbar { display: none; }
+    .mesh-picker__track:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .mesh-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      padding: 11px 14px;
+      border: 1px solid var(--hero-line);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--hero-ink) 5%, transparent);
+    }
+    .mesh-card__kicker {
+      display: block;
+      font: 500 9.5px/1 var(--font-mono, ui-monospace, monospace);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+    .mesh-card__name {
+      margin: 7px 0 3px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+    .mesh-card__note {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--hero-muted);
+    }
+    .mesh-picker__controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mesh-picker__btn {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hero-line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--hero-ink);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .mesh-picker__btn:hover {
+      border-color: var(--hero-ink);
+      background: color-mix(in srgb, var(--hero-ink) 8%, transparent);
+    }
+    .mesh-picker__btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .mesh-picker__dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .mesh-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--hero-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .mesh-dot[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .mesh-dot:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .mesh-picker__status {
+      margin: 9px 0 0;
+      font: 500 10px/1.3 var(--font-mono, ui-monospace, monospace);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+    @media (max-width: 860px) {
+      /* keep the strip clear of the reserved mesh band below the CTAs */
+      .mesh-picker { max-width: none; margin-top: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mesh-picker__track { scroll-behavior: auto; }
+      .mesh-picker__btn, .mesh-dot { transition: none; }
     }
   </style>
 </head>
@@ -765,35 +899,70 @@
       <section class="launch-scene" aria-label="Darsh Gupta portfolio introduction">
         <div class="launch-stage">
           <div class="launch-grid" aria-hidden="true"></div>
-          <!-- Presentation mesh.
+          <!-- Presentation model: a REAL board, not an illustration.
                The <canvas> is drawn by assets/js/hero-mesh.js from
-               assets/models/glide-presentation.glb. The figure beneath it is the
-               static fallback: it uses the same silhouette geometry, is visible
-               when JS/WebGL are unavailable, and is faded out only after a real
-               frame has been drawn.
-               The model is an original abstract presentation mesh, not a CAD
-               export and not the earlier ducted-fan render. -->
-          <div class="hero-mesh" id="hero-mesh" data-mesh="pending" aria-hidden="true">
+               assets/models/devboard-presentation.glb, a coalesced export of the
+               public dev board at commit 99d4b5f, path
+               boards/devboard/d181_fab.kicad_pcb (blob c7d6dcf4), exported with
+               kicad-cli 9.0.7 and reduced to display geometry only.
+               The <img> beneath is the same board as a static poster: it is what
+               a visitor sees without JS or WebGL, and it stays until a real
+               WebGL frame has painted. -->
+          <div class="hero-mesh" id="hero-mesh" data-mesh="pending"
+               data-model="/assets/models/devboard-presentation.glb" aria-hidden="true">
             <canvas class="hero-mesh__canvas" width="640" height="480"></canvas>
-            <svg class="hero-mesh__fallback" viewBox="-2.35 -0.55 4.7 1.9"
-                 role="img" aria-label="Abstract stylised glider silhouette"
-                 focusable="false" aria-hidden="false">
-              <g fill="none" stroke="currentColor" stroke-width="0.018"
-                 stroke-linejoin="round" vector-effect="non-scaling-stroke">
-                <path d="M -2.05 -0.16 L -0.075 0.10 L 0.075 0.10 L 2.05 -0.16
-                         L 1.62 -0.19 L 0.19 0.02 L -0.19 0.02 L -1.62 -0.19 Z"
-                      fill="currentColor" fill-opacity="0.16"/>
-                <path d="M 0.075 0.02 Q 0.10 0.055 -0.02 0.056 L -0.15 0.05
-                         Q -0.055 0.028 -0.055 0.02 Z"
-                      fill="currentColor" fill-opacity="0.28"/>
-                <path d="M -1.03 0.03 Q -0.62 0.135 -0.18 0.128 L 0.18 0.128
-                         Q 0.62 0.135 1.03 0.03 L 0.60 0.018 L 0.20 0.028
-                         L -0.20 0.028 L -0.60 0.018 Z"
-                      fill="currentColor" fill-opacity="0.14"/>
-                <path d="M -0.035 0.058 L -0.058 0.235 L 0.028 0.232 L 0.030 0.062 Z"
-                      fill="currentColor" fill-opacity="0.26"/>
-              </g>
-            </svg>
+            <img class="hero-mesh__fallback"
+                 src="assets/images/board/devboard-fallback.webp"
+                 loading="eager" decoding="async"
+                 alt="Exterior view of the dev board, component side up">
+          </div>
+
+          <!-- Project selector. Two genuine public boards, each converted from
+               its own public KiCad source (see scripts/coalesce-devboard-glb.py
+               and the data-* provenance below). Nothing is decorative or
+               invented. No auto-advance; every control is a real button; the
+               slide itself is a scroll-snap track so touch swipe works natively
+               and keyboard users get the same transition from the buttons.
+               Only the SELECTED model is fetched. -->
+          <div class="mesh-picker" role="group" aria-roledescription="carousel"
+               aria-label="Projects shown as 3D models">
+            <div class="mesh-picker__track" id="mesh-picker-track" tabindex="0"
+                 role="group" aria-live="polite" aria-atomic="true">
+              <article class="mesh-card" data-model="/assets/models/devboard-presentation.glb"
+                       data-poster="assets/images/board/devboard-fallback.webp"
+                       data-name="Dev board"
+                       role="group" aria-roledescription="slide" aria-label="1 of 2: Dev board">
+                <span class="mesh-card__kicker">KiCad · converted export</span>
+                <h3 class="mesh-card__name">Dev board</h3>
+                <p class="mesh-card__note">Public KiCad source, display-only exterior.</p>
+              </article>
+              <article class="mesh-card" data-model="/assets/models/codesdr-presentation.glb"
+                       data-poster="assets/images/board/codesdr-fallback.webp"
+                       data-name="Code-SDR V2"
+                       role="group" aria-roledescription="slide" aria-label="2 of 2: Code-SDR V2">
+                <span class="mesh-card__kicker">KiCad · converted export</span>
+                <h3 class="mesh-card__name">Code-SDR V2</h3>
+                <p class="mesh-card__note">Public KiCad source, display-only exterior.</p>
+              </article>
+            </div>
+
+            <div class="mesh-picker__controls">
+              <button type="button" class="mesh-picker__btn" id="mesh-prev"
+                      aria-label="Previous project">
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="mesh-picker__dots" role="tablist" aria-label="Choose project">
+                <button type="button" class="mesh-dot" role="tab" aria-selected="true"
+                        aria-label="Show 1 of 2: Dev board" data-index="0"></button>
+                <button type="button" class="mesh-dot" role="tab" aria-selected="false"
+                        aria-label="Show 2 of 2: Code-SDR V2" data-index="1"></button>
+              </div>
+              <button type="button" class="mesh-picker__btn" id="mesh-next"
+                      aria-label="Next project">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="mesh-picker__status" id="mesh-status" role="status">Project 1 of 2: Dev board</p>
           </div>
           <div class="launch-copy launch-copy--top">
             <span class="launch-eyebrow">DARSH GUPTA · GRADE 12 · BENGALURU</span>
@@ -942,5 +1111,6 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/hero-mesh.js" defer></script>
+  <script src="/assets/js/hero-picker.js" defer></script>
 </body>
 </html>
