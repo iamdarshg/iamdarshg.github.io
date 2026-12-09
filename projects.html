@@ -173,6 +173,37 @@
       max-width: 760px;
     }
 
+    .reel {
+      margin-top: 22px;
+    }
+
+    .reel h2 {
+      margin: 0 0 10px;
+      font: 600 20px var(--font-display);
+    }
+
+    .reel-figure {
+      margin: 0;
+      max-width: 420px;
+    }
+
+    .reel-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62svh;
+      border: 1px solid var(--line-strong);
+      background: #0a1014;
+      object-fit: contain;
+    }
+
+    .reel-figure figcaption {
+      margin-top: 10px;
+      color: var(--ink-body);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
     .cu-figure {
       max-width: 760px;
     }
@@ -607,6 +638,22 @@
           <h1 class="w-title">Projects</h1>
           <p class="w-line">One tool I can show you end to end, then the rest of the work as it stands.</p>
 
+          <section class="w-lead reel" aria-labelledby="reel-h">
+            <h2 id="reel-h">Hardware reveal</h2>
+            <figure class="reel-figure">
+              <video id="reel" class="reel-video" width="720" height="1280" preload="none" playsinline
+                     controls poster="/assets/video/Mitayi-Copperline-Hardware-Reveal-poster.jpg"
+                     aria-label="Ten-second reveal of the Mitayi Pico r0.5: the populated board, then three Copperline routes growing across it">
+                <source src="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4" type="video/mp4" />
+                <a href="/assets/video/Mitayi-Copperline-Hardware-Reveal.mp4">Watch the 10-second reveal (MP4, 10.5 s, 720&#215;1280)</a>
+              </video>
+              <figcaption><b>Fig. 1</b> The real Mitayi Pico r0.5 with three Copperline routes grafted in: JP5 to D2, D2 to R7, and R8 to D3.
+                <span class="source">Bright gold lines are the three verified routes; the dim copper is the board's own existing copper. Checked by KiCad DRC on identically refilled boards: 0 unconnected and the same 135 pre-existing markers before and after.
+                  <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">Board source, commit 63bb09da, MIT</a>.</span>
+              </figcaption>
+            </figure>
+          </section>
+
           <section class="w-lead" aria-labelledby="lead-h">
             <h2 id="lead-h"><a href="#lead-h" data-project="copperline">Copperline</a></h2>
             <figure class="w-artifact cu-figure">
@@ -624,7 +671,7 @@
                 </div>
                 <object type="image/svg+xml" data="/assets/images/workbench/mitayi-d3-r8.svg" class="cu-object" aria-label="Registered close view around R8 and D3 on the real board file: muted existing copper and pads with component bodies, and one bright gold Copperline segment growing 1.8 mm from R8 to D3"></object>
               </div>
-              <figcaption><b>Fig. 1</b> A 1.8 mm track from R8 to the D3 power LED, drawn by Copperline and grafted into the real Mitayi Pico r0.5 board file.
+              <figcaption><b>Fig. 2</b> A 1.8 mm track from R8 to the D3 power LED, drawn by Copperline and grafted into the real Mitayi Pico r0.5 board file.
                 <span class="source">The gold segment is the only added one; the muted copper is the board's own. The growth replays the generated segment rather than the router's search order, and
                   <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">the board source is pinned at commit 63bb09da (MIT)</a>.</span>
               </figcaption>
