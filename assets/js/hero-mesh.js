@@ -366,8 +366,8 @@
 // three-quarter view instead of dead flat-on. The earlier value, -1.02, pointed
 // the face AWAY from the camera and showed the board nearly edge-on, which is
 // what made it read as a diagonal sliver.
-    var yaw = -0.30 + (reduce ? 0 : Math.sin(t * 0.18) * 0.10);
-    var pitch = 1.26 + (reduce ? 0 : Math.sin(t * 0.14) * 0.030);
+    var yaw = turn - 0.30 + (reduce ? 0 : Math.sin(t * 0.18) * 0.10);
+    var pitch = (tilt ? 0.71 : 1.26) + (reduce ? 0 : Math.sin(t * 0.14) * 0.030);
     var bob = reduce ? 0 : Math.sin(t * 0.5) * 0.006;
 
     // ONE normalisation only. The model is unitless, so scale it to unit radius
@@ -382,7 +382,7 @@
     var pe = projectedHalfExtents(yaw, pitch, s);
     var distY = pe.ry / (Math.tan(halfY) * FILL);
     var distX = pe.rx / (Math.tan(halfX) * FILL);
-    var camZ = Math.max(distY, distX, 0.001) * 1.06;  // small safety margin
+    var camZ = Math.max(distY, distX, 0.001) * (zoom ? 0.84 : 1.06);
 
     identity(model);
     mul(tmp, rotX(mat4(), pitch), model);
@@ -433,7 +433,8 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function loop(now) {
-    if (!running || !visible || !prims) return;
+    rafId = 0;
+    if (!running || !visible || document.hidden || !prims) return;
     if (stillFrame) {
       // Reduced motion: draw ONE frame and stop scheduling. Re-requesting the
       // same frame forever pins a core on software rasterisers (the animation
@@ -444,6 +445,7 @@
       draw(now);
       if (!drew) {
         drew = true;
+        if (controls) controls.hidden = false;
         // Only now is it honest to hide the fallback: a frame has been drawn.
         host.setAttribute("data-mesh", "webgl");
         if (fallback) fallback.setAttribute("aria-hidden", "true");
@@ -451,6 +453,7 @@
       }
     } catch (e) {
       running = false;
+      if (controls) controls.hidden = true;
       fail("draw: " + e.message);
       return;
     }
@@ -458,17 +461,46 @@
     rafId = requestAnimationFrame(loop);
   }
 
-  // Do not burn GPU when the hero is scrolled away or the tab is hidden.
+  var controls = document.getElementById("inspect");
+  var turn = 0, tilt = false, zoom = false;
+  function refresh() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (running && visible && !document.hidden && prims) {
+      drew = false;
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+  function updateView(action) {
+    if (action === "left") turn -= 0.24;
+    if (action === "right") turn += 0.24;
+    if (action === "tilt") tilt = !tilt;
+    if (action === "zoom") zoom = !zoom;
+    if (action === "reset") { turn = 0; tilt = zoom = false; }
+    if (controls) {
+      controls.querySelector('[data-view="tilt"]').setAttribute("aria-pressed", String(tilt));
+      controls.querySelector('[data-view="zoom"]').setAttribute("aria-pressed", String(zoom));
+    }
+    refresh();
+  }
+  if (controls) controls.addEventListener("click", function (e) {
+    if (e.target.dataset.view) updateView(e.target.dataset.view);
+  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-      if (visible && running && prims && !drew) rafId = requestAnimationFrame(loop);
+      refresh();
     }, { threshold: 0.02 }).observe(canvas);
   }
-  document.addEventListener("visibilitychange", function () {
-    visible = !document.hidden;
-    if (visible && running && prims && !drew) rafId = requestAnimationFrame(loop);
-  });
+  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("resize", refresh);
+  if (window.matchMedia) {
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.addEventListener) motion.addEventListener("change", function (e) {
+      stillFrame = e.matches;
+      refresh();
+    });
+  }
 
   /* Load the model OFF the critical path.
      The 4.6 MB GLB must never compete with the hero's text and the poster for
@@ -532,7 +564,7 @@
         inflight = null;
         computeFit();
         t0 = performance.now();
-        rafId = requestAnimationFrame(loop);
+        refresh();
       })
       .catch(function (e) {
         if (e && e.stale) return;                       // superseded: stay quiet
@@ -579,6 +611,8 @@
     // fetch, so only the selected asset is ever resident.
     cancelInflight();
     releaseGeometry();
+    if (controls) controls.hidden = true;
+    updateView("reset");
     drew = false;
     host.setAttribute("data-mesh", "pending");
     host.setAttribute("data-mesh-tris", "0");

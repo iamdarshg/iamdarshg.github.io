@@ -801,6 +801,19 @@
       line-height: 1.4;
       color: var(--hero-muted);
     }
+    @media (min-width:861px) {
+      .launch-stage { padding-block:45px }
+      .mesh-picker { order:1; margin-left:max(24px,calc((100vw - 1200px)/2)); width:min(40vw,470px) }
+      .launch-copy--top p { max-width:min(41vw,44ch) }
+    }
+    @media (max-width:860px) {
+      .launch-copy--top { padding-inline:0 }
+      .hero-cta .cta { padding-inline:12px; font-size:10px }
+    }
+    .inspect:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; }
+    .inspect button { color:var(--hero-ink); background:transparent; border:1px solid var(--hero-line); min-height:44px; padding:0 10px; cursor:pointer; font:inherit; font-size:14px }
+    .inspect button:hover, .inspect button[aria-pressed=true] { background:var(--hero-ink); color:var(--hero-bg) }
+    .inspect button:focus-visible { outline:2px solid var(--hero-ink); outline-offset:2px }
     .mesh-picker__controls {
       display: flex;
       align-items: center;
@@ -1026,6 +1039,13 @@
                 <span aria-hidden="true">→</span>
               </button>
             </div>
+            <div id="inspect" class="inspect" role="group" aria-label="Inspect 3D board" hidden>
+              <button type="button" data-view="left" aria-label="Turn board left">↶</button>
+              <button type="button" data-view="right" aria-label="Turn board right">↷</button>
+              <button type="button" data-view="tilt" aria-pressed="false">Low angle</button>
+              <button type="button" data-view="zoom" aria-pressed="false">Closer</button>
+              <button type="button" data-view="reset">Reset</button>
+            </div>
             <p class="mesh-picker__status" id="mesh-status" role="status">Project 1 of 2: Dev board</p>
           </div>
           <div class="launch-copy launch-copy--top">
@@ -1034,7 +1054,7 @@
             <p>Hardware, firmware, and the measurements behind each claim. Built before university, to the standard university asks for.</p>
             <div class="hero-cta">
               <a class="cta cta--solid" href="#notes-title">See the evidence <span aria-hidden="true">↓</span></a>
-              <a class="cta" href="mailto:darshgu77@gmail.com">Email me</a>
+              <a class="cta" href="/projects.html#reel-h">Watch Copperline ↗</a>
             </div>
             <ul class="hero-spec" aria-label="At a glance">
               <li>Hardware and firmware</li>

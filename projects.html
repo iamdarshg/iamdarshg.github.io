@@ -197,6 +197,23 @@
       object-fit: contain;
     }
 
+    .reel-figure { max-width:760px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start }
+    #reel-h { scroll-margin-top:90px }
+    #reel { max-height:none; max-width:41svh; margin-inline:auto }
+    @media(max-width:700px) { #reel-h { scroll-margin-top:145px } }
+    .reel-figure figcaption { grid-column:1/-1 }
+    .waves:not([hidden]) { display:grid; gap:0; align-content:start }
+    .waves button { display:flex; align-items:center; gap:12px; text-align:left; color:var(--ink-body); background:transparent; border:0; border-top:1px solid var(--line-strong); cursor:pointer; font:inherit; font-size:14px; min-height:44px; padding:5px 6px }
+    .waves button span { font:12px monospace; font-variant-numeric:tabular-nums }
+    .waves button:hover { text-decoration:underline }
+    .waves button[aria-current=true] { background:#ffd95b; color:#161819 }
+    .waves button:focus-visible { outline:2px solid currentColor; outline-offset:-2px }
+    @media(max-width:700px) {
+      .reel-figure { grid-template-columns:1fr; max-width:370px; gap:10px }
+      #reel { max-width:38svh; margin:auto }
+      .waves:not([hidden]) { display:flex; overflow-x:auto; scroll-snap-type:x proximity }
+      .waves button { flex:none; scroll-snap-align:start; padding-inline:12px }
+    }
     .reel-prev {
       margin-top: 14px;
       max-width: 420px;
@@ -655,7 +672,7 @@
           <p class="w-line">One tool I can show you end to end, then the rest of the work as it stands.</p>
 
           <section class="w-lead reel" aria-labelledby="reel-h">
-            <h2 id="reel-h">Hardware reveal</h2>
+            <h2 id="reel-h">Copperline / 23 connections</h2>
             <figure class="reel-figure">
               <video id="reel" class="reel-video" width="720" height="1280" preload="none" playsinline
                      controls poster="/assets/video/Copperline-RP2040-23-connections-poster.jpg"
@@ -663,6 +680,40 @@
                 <source src="/assets/video/Copperline-RP2040-23-connections.mp4" type="video/mp4" />
                 <a href="/assets/video/Copperline-RP2040-23-connections.mp4">Watch the 33-second routing reel (MP4, 720&#215;1280)</a>
               </video>
+              <div class="waves" role="group" aria-label="Replay a routing stage" hidden>
+                  <button type="button" data-time="0"><span>0:00</span>23 open connections</button>
+                  <button type="button" data-time="5"><span>0:05</span>USB edge</button>
+                  <button type="button" data-time="8"><span>0:08</span>Flash fan-out</button>
+                  <button type="button" data-time="11"><span>0:11</span>Escape lanes</button>
+                  <button type="button" data-time="13.6"><span>0:13</span>West-side sweep</button>
+                  <button type="button" data-time="16.6"><span>0:16</span>GPIO and flash</button>
+                  <button type="button" data-time="20.5"><span>0:20</span>Power and GPIO</button>
+                  <button type="button" data-time="24.1"><span>0:24</span>Debug pair</button>
+                  <button type="button" data-time="27"><span>0:27</span>Crystal and GPIO</button>
+                  <button type="button" data-time="30.6"><span>0:30</span>Finished board</button>
+              </div>
+              <script>
+              (function () {
+                const reel = document.getElementById("reel");
+                const waves = reel.nextElementSibling;
+                const stages = Array.from(waves.children);
+                if (!reel.canPlayType("video/mp4")) return;
+                function highlight() {
+                  const active = stages.filter(b => Number(b.dataset.time) <= reel.currentTime).pop();
+                  stages.forEach(b => b.setAttribute("aria-current", String(b === active)));
+                }
+                stages.forEach(b => b.addEventListener("click", () => {
+                  const seek = () => { reel.currentTime = Number(b.dataset.time); highlight(); };
+                  if (reel.readyState) seek();
+                  else reel.addEventListener("loadedmetadata", seek, { once:true });
+                  reel.play().catch(() => { /* Native controls remain available. */ });
+                }));
+                waves.hidden = false;
+                highlight();
+                reel.addEventListener("timeupdate", highlight);
+                reel.addEventListener("error", () => { waves.hidden = true; });
+              })();
+              </script>
               <figcaption><b>Fig. 1</b> The real Mitayi Pico r0.5 in 3D: 23 open connections first, then eight waves of Copperline routing.
                 <span class="source">Gold shows Copperline's generated routes; dim copper is the board's own. KiCad verified 23 opens before routing and zero afterward, with no new violations. This is a paced replay, not a live stopwatch. The RP2040 package shell is illustrative and not to scale.
                   <a href="https://github.com/kkiissuu/Mitayi-Pico-RP2040/blob/63bb09da57b46cec30a6ab51447489bdab12527c/Mitayi-Pico-RP2040.kicad_pcb">Board source, commit 63bb09da, MIT</a>.</span>
