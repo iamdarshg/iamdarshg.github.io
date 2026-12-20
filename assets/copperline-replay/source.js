@@ -1,21 +1,79 @@
 import * as T from 'three'
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 const $=s=>document.querySelector(s),r=new T.WebGLRenderer({canvas:$('canvas'),alpha:true,antialias:true}),s=new T.Scene(),c=new T.PerspectiveCamera(30,1,.1,300)
 const [data,bin,parts]=await Promise.all([fetch('play.json').then(x=>x.json()),fetch('mesh.bin').then(x=>x.arrayBuffer()),new GLTFLoader().loadAsync('parts.glb')])
 const N=new Uint32Array(bin,0,1)[0],a=new Int16Array(bin,4,7*N),ps=new Float32Array(3*N),ns=new Float32Array(3*N)
 for(let i=0;i<N;i++)for(let j=0;j<3;j++){ps[i*3+j]=a[7*i+j]/500;ns[i*3+j]=a[7*i+j+3]/32000}
 const g=new T.BufferGeometry();g.setIndex(new T.BufferAttribute(new Uint32Array(bin.slice(4+14*N)),1));g.setAttribute('position',new T.BufferAttribute(ps,3));g.setAttribute('normal',new T.BufferAttribute(ns,3))
-const mats=[0x88644b,0xcda66d,0xc99348,0xd1e6df,0xc4d3de,0x003446,0x093946,0x092835].map((color,i)=>new T.MeshStandardMaterial({color,side:T.DoubleSide,metalness:i<3?.52:.12,roughness:i<3?.32:.58,transparent:i===5||i===6,opacity:i===5||i===6?.69:1,depthWrite:i!==5&&i!==6}))
+// Surface finish, in board-space millimetres. Fine noise fades before it aliases;
+// no extra textures, geometry, or render passes per frame.
+function finish(m, scale, strength, roughness){
+ m.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader
+   .replace('#include <common>','#include <common>\nvarying vec3 vFinishPosition;')
+   .replace('#include <begin_vertex>','#include <begin_vertex>\nvFinishPosition=(modelMatrix*vec4(position,1.0)).xyz;')
+  shader.fragmentShader=shader.fragmentShader
+   .replace('#include <common>',`#include <common>
+varying vec3 vFinishPosition;
+float surfaceHash(vec3 p){
+ p=fract(p*0.3183099+0.173);p*=17.0;
+ return fract(p.x*p.y*p.z*(p.x+p.y+p.z));
+}
+float surfaceNoise(vec3 p){
+ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+ return mix(mix(mix(surfaceHash(i),surfaceHash(i+vec3(1.0,0.0,0.0)),f.x),
+                mix(surfaceHash(i+vec3(0.0,1.0,0.0)),surfaceHash(i+vec3(1.0,1.0,0.0)),f.x),f.y),
+            mix(mix(surfaceHash(i+vec3(0.0,0.0,1.0)),surfaceHash(i+vec3(1.0,0.0,1.0)),f.x),
+                mix(surfaceHash(i+vec3(0.0,1.0,1.0)),surfaceHash(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z);
+}`)
+   .replace('#include <color_fragment>',`#include <color_fragment>
+vec3 surfaceP=vFinishPosition*${scale.toFixed(2)};
+float finishFade=1.0-smoothstep(0.4,1.4,length(fwidth(surfaceP)));
+float finishGrain=(surfaceNoise(surfaceP)-0.5)*finishFade;
+float finishTone=surfaceNoise(vFinishPosition*0.31)-0.5;
+diffuseColor.rgb*=1.0+${strength.toFixed(3)}*(finishGrain+0.65*finishTone);`)
+   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+roughnessFactor=clamp(roughnessFactor+${roughness.toFixed(3)}*(finishGrain+0.45*finishTone),0.14,0.96);`)
+ }
+ m.customProgramCacheKey=()=>`copperline-finish:${scale}:${strength}:${roughness}`
+ return m
+}
+const mats=[0x88644b,0xcda66d,0xc99348,0xd1e6df,0xc4d3de,0x003446,0x093946,0x092835].map((color,i)=>new T.MeshStandardMaterial({color,side:T.DoubleSide,metalness:i===1||i===2?.52:.12,roughness:i<3?.29:i===5||i===6?.49:.63,transparent:i===5||i===6,opacity:i===5||i===6?.69:1,depthWrite:i!==5&&i!==6}))
+mats.forEach((material,i)=>{
+ if(i===1||i===2)finish(material,7,.105,.14)       // plated copper/pads
+ if(i===5||i===6)finish(material,5,.075,.1) // solder mask, not copper
+ if(i===0||i===7)finish(material,4,.13,.16) // substrate edges
+})
+const studio=new RoomEnvironment(), pmrem=new T.PMREMGenerator(r)
+s.environment=pmrem.fromScene(studio,.08).texture;s.environmentIntensity=.38
+studio.dispose();pmrem.dispose()
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12
 data.groups.forEach((end,i)=>{let start=data.groups[i-1]||0;g.addGroup(start,end-start,i)})
 const pcb=new T.Group();s.add(pcb);pcb.position.set(-10.5,-.77,-25.5)
 const board=new T.Mesh(g,mats);board.receiveShadow=true;pcb.add(board)
 parts.scene.scale.setScalar(1000);pcb.add(parts.scene)
-parts.scene.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;m.material.roughness=.49;m.material.metalness=.32}})
+const finishes=new WeakSet()
+parts.scene.traverse(m=>{
+ if(!m.isMesh)return
+ m.castShadow=m.receiveShadow=true
+ for(const mat of [].concat(m.material)){
+  if(!mat.isMeshStandardMaterial||finishes.has(mat))continue
+  finishes.add(mat)
+  const luma=mat.color.r*.2126+mat.color.g*.7152+mat.color.b*.0722
+  // Respect the model's original color/material; dark packages have a soft
+  // matte finish, leads/contacts hold a narrower, brighter reflection.
+  if(luma<.17){mat.roughness=Math.max(mat.roughness,.58);mat.metalness=Math.min(mat.metalness,.22);finish(mat,5,.13,.17)}
+  else {mat.roughness=T.MathUtils.clamp(mat.roughness,.27,.54);finish(mat,7,.07,.10)}
+ }
+})
 const u=parts.scene.getObjectByName('U3'),box=new T.Box3().setFromObject(u),dimensions=box.getSize(new T.Vector3())
 console.log('RP2040 fit',JSON.stringify({metres:dimensions,center:box.getCenter(new T.Vector3()),min:box.min,max:box.max}))
 r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true
-s.add(new T.HemisphereLight(0xe6f8ff,0x163044,1.25))
-for(const [color,intensity,x,y,z] of [[0xffe1af,3,-28,29,-26],[0x63ddff,2,32,11,3],[0xf1fafc,1,0,20,27]]){
+const shadowFloor=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({color:0x06111a,opacity:.34,depthWrite:false}))
+shadowFloor.rotation.x=-Math.PI/2;shadowFloor.position.set(0,-1.94,2.9);shadowFloor.receiveShadow=true;s.add(shadowFloor)
+s.add(new T.HemisphereLight(0xe6f8ff,0x1d2932,.95))
+for(const [color,intensity,x,y,z] of [[0xffe6c4,2.7,-28,29,-26],[0x78d0f0,1.35,32,11,3],[0xf1fafc,.84,0,20,27]]){
  let l=new T.DirectionalLight(color,intensity);l.position.set(x,y,z)
  if(x<0){l.castShadow=true;Object.assign(l.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:.25,far:100});l.shadow.camera.updateProjectionMatrix();l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.00018;l.shadow.normalBias=.025}
  s.add(l)
@@ -43,7 +101,9 @@ for(const [k,w] of data.waves.entries())for(const [n,ts] of Object.entries(w)){
  routes.push({k,n,segments,length,tips:[shape(sphere,0xfffee0,1,10),shape(sphere,0xffbb22,.33,9),shape(sphere,0xffa500,.11,8)]})
 }
 const seek=$('input'),pause=$('#pause'),reset=$('#reset')
-let t=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,prev=performance.now()
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let t=0,playing=!reduceMotion.matches,prev=performance.now()
+reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){playing=false;draw()}})
 function draw(){
  let done=0,phase=Math.min(6,Math.max(0,(t-4)/6)),active=Math.floor(phase)
  for(let {k,n,segments,length,tips} of routes){
@@ -64,5 +124,5 @@ function draw(){
 }
 function resize(){r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight,false);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();draw()}
 addEventListener('resize',resize);resize()
-seek.oninput=()=>{t=+seek.value;playing=false;draw()};pause.onclick=()=>{if(t>=44)t=0;playing=!playing;draw()};reset.onclick=()=>{t=0;playing=true;draw()}
+seek.oninput=()=>{t=+seek.value;playing=false;draw()};pause.onclick=()=>{if(t>=44)t=0;playing=!playing;draw()};reset.onclick=()=>{t=0;playing=!reduceMotion.matches;draw()}
 function tick(now){if(playing&&!document.hidden){t=Math.min(44,t+Math.min(.45,(now-prev)/1000));if(t===44)playing=false;draw()}prev=now;requestAnimationFrame(tick)}requestAnimationFrame(tick)
